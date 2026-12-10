@@ -249,5 +249,6 @@ export function getStats(useRecommended: boolean, cls: Bg3ClassId) {
 
 // Skill Proficiencies
 
+
 // Weapon Proficiencies
 
