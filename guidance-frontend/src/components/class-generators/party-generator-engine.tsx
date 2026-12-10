@@ -1,19 +1,4 @@
 import { BG3_Classes, type Bg3ClassId } from "../../types/bg3-classes"
-import { type PartyMember } from "../../types/bg3-partymember"
-import { type Bg3RaceId, Bg3_Races} from "../../types/bg3-races"
-
-// Party Member Result Object
-
-const buildResult: PartyMember = {
-    characterId: "",
-    displayName: "",
-    classId: "",
-    subclassId: "",
-
-    raceId: "",
-    backgroundId: undefined,
-
-}
 
 export function getRandom (arr: any[]) {
     const randIndex: number = Math.floor(Math.random() * arr.length)
@@ -36,10 +21,4 @@ export function getClass (noDuplicates: boolean, curResults: Bg3ClassId[] | []) 
 export function getSubclass (cls: Bg3ClassId) {
     const subclassArr = Object.keys(BG3_Classes[cls])
     return getRandom(subclassArr)
-}
-
-// Race & Background
-
-export function getRace (characterId: string) {
-    const raceArr: Bg3RaceId[] = Object.keys(Bg3_Races)
 }

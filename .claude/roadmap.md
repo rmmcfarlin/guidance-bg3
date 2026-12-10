@@ -35,7 +35,7 @@
 - [x] **v1 extras:** shareable party link, remember last party, no-duplicate-classes toggle.
 
 ### Phase 1: Make it deployable (blockers)
-- [ ] Remove the dead code causing the 9 `tsc` errors; `npm run build` passes
+- [x] Remove the dead code causing the 9 `tsc` errors; `npm run build` passes
 - [ ] Fix the `portrait-Halsin.png` filename case
 - [ ] Load subclass icons with `import.meta.glob` so Vite bundles them; confirm they show in `vite preview`
 - [ ] Clear the ESLint errors, or the ones that matter, and relax the rules that are just noise
