@@ -78,7 +78,6 @@ export const PartySelectorSidebar = ({ hasRolled }: PartySelectorSidebarProps) =
     }
 
     const handleRemoveMember = (memberId: string) => {
-        console.log(tavCounter)
         const isTav = memberId.split('-').slice(0, 1).toString() == "tav"
 
         const copy: PartyMember[] = [...partyResult]

@@ -47,7 +47,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                     if (match) {
                         return match
                     }
-                    console.log("Error: no match for unlocked member in party result")
+                    console.error("no match for unlocked member in party result")
                     return obj
                 } else {
                     return obj
@@ -57,7 +57,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
             if (combinedResult ) {
                 setPartyResult(combinedResult)
             } else {
-                console.log("Error: combined locked / unlocked result is undefined")
+                console.error("combined locked / unlocked result is undefined")
             }
         }
         setHasRolled(true)

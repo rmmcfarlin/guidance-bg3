@@ -84,8 +84,6 @@ export function getCharacters (party: PartyMember[])  {
       const rolledRace = randItem(raceArr)
       let raceId = rolledRace
 
-      console.log(raceId)
-
       type Subraces = (typeof Bg3_Races)[typeof rolledRace]['subraces']
       let rolledSubrace = null
 
@@ -202,7 +200,6 @@ export function getStats(useRecommended: boolean, cls: Bg3ClassId) {
   while (statPool > 0) {
     if (statPool < 7) {
       statRange = statRange.filter(num => num <= statPool)
-      console.log(statRange)
     }
 
     let roll = getRandom(statRange)

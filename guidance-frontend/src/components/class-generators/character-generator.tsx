@@ -57,7 +57,6 @@ export const CharacterGenerator = () => {
             }
         })
 
-        console.log(newParty)
         setPartyResult(newParty)
         setHasRolled(true)
     }
@@ -89,8 +88,6 @@ export const CharacterGenerator = () => {
             <div id="character-output-container" className="flex overflow-x-scroll max-w-[73vw]">
                 {partyResult.map(member => {
                     if (member.classId && member.subclassId && member.raceId && member.backgroundId) {
-
-                        console.log('ye')
 
                         const {characterId, displayName, classId, subclassId, raceId, backgroundId} = member
                         const className = getDisplayName(classId)

@@ -40,7 +40,7 @@
 - [x] Load subclass icons with `import.meta.glob` so Vite bundles them; confirm they show in `vite preview`
 - [x] Fix the 3 `var(--x:)` typos in `App.css`'s `@theme` block. In production, Lightning CSS discarded Tailwind's theme variables (spacing, text sizes, radius, font weights), so the built site was unstyled
 - [x] Clear the ESLint errors (36 → 0). Fixed 32 in code; turned off `react-refresh/only-export-components` for `src/context-providers/` only
-- [ ] Remove stray `console.log`s
+- [x] Remove stray `console.log`s (6 removed; 2 "shouldn't happen" messages in `class-subclass-generator.tsx` are now `console.error`)
 - [ ] Add `.claude/settings.local.json` to `.gitignore`
 - [ ] Verify the production build in a browser: roll, reroll, lock, add and remove members
 
@@ -72,6 +72,7 @@
 
 ## Found along the way
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
+- **The sidebar footer hard-codes your full name** (`profile-footer.tsx:44`, "Ryan McFarlin"), and its menu has placeholder Profile and Logout entries. It would show on the public site. Handle it with the Phase 2 "hide placeholders" item: replace or remove the footer, keeping a way into Settings.
 - The remove button in `party-selector-sidebar.tsx` has `id={`${member} delete button`}`. `member` is an object, so every button gets the same id: `"[object Object] delete button"`. Harmless today (nothing looks it up), but duplicate ids are invalid HTML. Use `memberId`.
 - `getRandom` exists in 3 places (`global-functions/get-random.ts`, which nothing uses; `party-generator-engine.tsx`; and `randItem` in `generator-engine.tsx`). Merge them when the engines are merged in Phase 2.
 - `settings-menu-main.css` does `@import '../../App.css'`, which runs all of Tailwind a second time. The production CSS has every layer twice (~2× the CSS size). It isn't needed, since `App.css` is already loaded globally; use `@reference` if `@apply` is ever needed there.
