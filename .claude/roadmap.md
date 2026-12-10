@@ -1,0 +1,81 @@
+# Guidance — Roadmap to Launch
+
+## Current state (2026-12-10)
+
+**What it is:** a Baldur's Gate 3 party randomizer. It's a frontend-only React 19 + Vite 7 + Tailwind 4 app in `guidance-frontend/`, about 2.8k lines.
+
+**Goal:** get the app as it is now, plus the last few features, onto the web, so we stop running it on localhost before every BG3 session. The curated-builds backend and game-data layer are **deferred** (see the bottom of this file).
+
+### Working today (in `npm run dev`)
+- Party selector: add or remove Origin companions, Durge, and up to 4 Tavs. Each member can be locked.
+- **Class tab:** roll the whole party's class and subclass, or reroll one member's class or subclass. Respects locks. Shows subclass icons.
+- **Character tab:** rolls race, subrace and background. Origin companions keep their fixed race and background, and the Haunted One background is excluded when Durge is in the party.
+- Collapsible sidebar, settings-menu shell, theme provider, portraits for every companion.
+
+### Not done or broken
+- **The production build fails** (`npm run build`). `tsc -b` stops on 9 unused-variable errors (`noUnusedLocals`). Vite on its own builds fine.
+- **Subclass icons break in production.** `class-subclass-generator.tsx:178` and `character-generator.tsx:121` build the image path as a string variable and pass it to `new URL(variable, import.meta.url)`, which Vite can't resolve at build time. None of the 69 icons end up in `dist/`.
+- **The Linux build fails on filename case.** The import is `portrait-Halsin.png` but the file is `portrait-halsin.png`. macOS ignores the difference; Vercel and Netlify won't.
+- **The Build tab** shows in the tab list but renders nothing. The stats and skills shown on the Character cards are placeholders (`defaultStats`, hard-coded skill lists).
+- **`getStats()`** (random point-buy) isn't wired up yet, and it has an infinite-loop bug (line 214: `continue` without changing `roll`) plus a way to overspend the 27-point budget.
+- **Duplicate engines:** `party-generator-engine.tsx` (old, only `getRandom` is still used) and the `new_*` functions in `generator-engine.tsx` that nothing calls.
+- **Sidebar items** Archives and Camp, plus the Profile and Settings tabs, have no content behind them.
+- **ESLint** reports 46 errors.
+- `guidance-backend/` is only an Express `/health` stub.
+
+---
+
+## Plan
+
+### Phase 0: Scope decisions ✅
+- [x] **Build tab:** v1 has random 27-point-buy stats and class-based skill proficiencies on the Character cards. The separate Build tab is hidden.
+- [x] **Placeholders:** hide Archives, Camp and the Profile tab. Keep the Settings menu (themes plus generator options).
+- [x] **Character tab:** keep the current behavior. Rolling rerolls class, subclass, race and background for unlocked members.
+- [x] **Host:** Vercel, with a **custom domain** at launch.
+- [x] **v1 extras:** shareable party link, remember last party, no-duplicate-classes toggle.
+
+### Phase 1: Make it deployable (blockers)
+- [ ] Remove the dead code causing the 9 `tsc` errors; `npm run build` passes
+- [ ] Fix the `portrait-Halsin.png` filename case
+- [ ] Load subclass icons with `import.meta.glob` so Vite bundles them; confirm they show in `vite preview`
+- [ ] Clear the ESLint errors, or the ones that matter, and relax the rules that are just noise
+- [ ] Remove stray `console.log`s
+- [ ] Add `.claude/settings.local.json` to `.gitignore`
+- [ ] Verify the production build in a browser: roll, reroll, lock, add and remove members
+
+### Phase 2: Finish the core randomizer
+- [ ] Merge into one engine module and delete `party-generator-engine.tsx` and the unused `new_*` functions
+- [ ] Add Vitest with unit tests for the engine: Durge/Haunted One, Origins keep fixed race and background, locks respected
+- [ ] Rewrite `getStats()` as a correct 27-point buy (8–15 range, 13→14 and 14→15 cost 2) with +2/+1 bonuses, plus tests (always 27 points, never above 17 after bonuses)
+- [ ] Random skill proficiencies by class, with the right number of picks per class, plus tests
+- [ ] Wire stats and skills into the Character cards; remove `defaultStats` and the placeholder skill lists
+- [ ] Decide what the "weapon proficiencies" section on the cards shows (class proficiencies come from the rules) or remove it
+- [ ] Add a no-duplicate-classes toggle in Settings, applied to party rolls and single rerolls, plus tests
+- [ ] Hide the Build tab, the Archives and Camp sidebar items, and the Profile tab
+
+### Phase 3: Launch polish
+- [ ] Shareable party link: encode the party (members, class, subclass, race, background, stats, skills) in the URL hash, restore it on load, add a "Copy link" button
+- [ ] Remember the last party, locks and theme in `localStorage` (wrapped in try/catch, falling back to defaults)
+- [ ] Check mobile layout (cards currently scroll sideways at `max-w-[73vw]`)
+- [ ] Page title, favicon (currently `vite.svg`), meta description, Open Graph image
+- [ ] "Unofficial fan project, not affiliated with Larian Studios" footer
+- [ ] Update `README.md`
+
+### Phase 4: Deploy (Vercel)
+- [ ] **(You)** Sign in to Vercel with GitHub and import `rmmcfarlin/guidance-bg3`: root directory `guidance-frontend`, framework Vite, build `npm run build`, output `dist`
+- [ ] Preview deploy from `claude-frontend`; test on desktop and phone
+- [ ] **(You)** Buy the custom domain, or choose one you already own
+- [ ] **(You)** Add the domain in Vercel → Project → Domains, and set the DNS records Vercel lists (A record for the apex, CNAME for `www`)
+- [ ] Merge `claude-frontend` → `main`; production deploy runs automatically
+- [ ] Smoke test on the custom domain over HTTPS, and check that a shared link opens the same party
+
+## Found along the way
+_Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
+
+---
+
+## Deferred (after launch)
+- Curated recommended builds and parties (the "Archives" idea)
+- Game-data layer: weapons, gear, jewelry, spells (`src/data/items/weapons.json` is the start)
+- Backend, accounts, saved parties in the cloud (the "Camp" idea)
+- Removing or reusing `guidance-backend/`
