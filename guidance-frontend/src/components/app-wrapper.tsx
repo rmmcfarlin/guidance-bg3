@@ -21,7 +21,7 @@ export interface SettingsProps {
     setSettingsTab: (option: SettingsTabOption) => void,
 }
  
-export const AppWrapper = ({}) => {
+export const AppWrapper = () => {
     
     const [settingsMenuOption, setSettingsMenuOption] = useState<string>('')
     const [showSettingsMenu, setShowSettingsMenu] = useState<boolean>(false)

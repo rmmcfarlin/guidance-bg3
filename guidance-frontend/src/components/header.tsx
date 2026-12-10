@@ -1,6 +1,6 @@
 import PrismIcon from '../assets/prism.svg?react'
 
-export const Header = ({ }) => {
+export const Header = () => {
 
     return (
         <>

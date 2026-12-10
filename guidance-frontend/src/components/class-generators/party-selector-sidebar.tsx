@@ -112,20 +112,16 @@ export const PartySelectorSidebar = ({ hasRolled }: PartySelectorSidebarProps) =
 
     useClickOutside(ref, () => setClickedPartymember(''))
 
-    let i = 0
-
     if (partyResult) {
 
     return(
         <div ref={ref} id="party-selector-sidebar" className="flex flex-col w-[8%] ml-5 lg:ml-0 lg:pt-10 lg:absolute lg:left-10 items-center">
             {partyResult.map(member => {
-                i = i += 1
-
                 const memberId = member.characterId
                 const portraitId = memberId.split('-')[0] == 'tav' ? 'tav' : memberId
 
                 return (
-                    <div className={portraitWrapper} key={`${member}-${i}`}>
+                    <div className={portraitWrapper} key={memberId}>
                         <img src={portraitMap[portraitId]} className={characterPortraitIcon} onClick={() => setClickedPartymember(memberId)}></img>
                         <button id={`${member} delete button`} className={getRemoveButtonClass(memberId)} onClick={() => handleRemoveMember(memberId)}>X</button>
                     </div>

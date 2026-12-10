@@ -5,7 +5,7 @@ import { useTheme } from "../../context-providers/theme-provider"
 import DownArrowSVG from '../../assets/ui-icons/down-arrow.svg?react'
 import { useClickOutside } from '../../hooks/use-click-outside'
 
-export const SettingsTab = ({}) => {
+export const SettingsTab = () => {
 
     const {mainTheme, accentTheme, setMainTheme, setAccentTheme } = useTheme()
     const [selectedDropdown, setSetlectedDropdown] = useState<string>('')

@@ -39,7 +39,7 @@
 - [x] Fix the `portrait-Halsin.png` filename case
 - [x] Load subclass icons with `import.meta.glob` so Vite bundles them; confirm they show in `vite preview`
 - [x] Fix the 3 `var(--x:)` typos in `App.css`'s `@theme` block. In production, Lightning CSS discarded Tailwind's theme variables (spacing, text sizes, radius, font weights), so the built site was unstyled
-- [ ] Clear the ESLint errors, or the ones that matter, and relax the rules that are just noise
+- [x] Clear the ESLint errors (36 → 0). Fixed 32 in code; turned off `react-refresh/only-export-components` for `src/context-providers/` only
 - [ ] Remove stray `console.log`s
 - [ ] Add `.claude/settings.local.json` to `.gitignore`
 - [ ] Verify the production build in a browser: roll, reroll, lock, add and remove members
@@ -72,6 +72,8 @@
 
 ## Found along the way
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
+- The remove button in `party-selector-sidebar.tsx` has `id={`${member} delete button`}`. `member` is an object, so every button gets the same id: `"[object Object] delete button"`. Harmless today (nothing looks it up), but duplicate ids are invalid HTML. Use `memberId`.
+- `getRandom` exists in 3 places (`global-functions/get-random.ts`, which nothing uses; `party-generator-engine.tsx`; and `randItem` in `generator-engine.tsx`). Merge them when the engines are merged in Phase 2.
 - `settings-menu-main.css` does `@import '../../App.css'`, which runs all of Tailwind a second time. The production CSS has every layer twice (~2× the CSS size). It isn't needed, since `App.css` is already loaded globally; use `@reference` if `@apply` is ever needed there.
 - The `@theme` block in `App.css` defines each color as a reference to itself (`--color-text-primary: var(--color-text-primary)`). It works because the `[data-main-theme]` selectors override them, but it's circular. Worth restructuring when themes are next touched.
 - `src/assets/subclass-icons/gale-avatar.png` isn't used anywhere but still ships in the build (~1 file). Delete it or move it out of `subclass-icons/`.

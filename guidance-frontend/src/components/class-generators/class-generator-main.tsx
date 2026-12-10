@@ -7,7 +7,7 @@ import { useGeneratorContext } from "../../context-providers/generator-provider"
 
 export type GeneratorTabs = "Class" | "Build" | "Character" | "Complete"
 
-export const ClassGeneratorMain = ({}) => {
+export const ClassGeneratorMain = () => {
     
     const [selectedTab, setSelectedTab] = useState<GeneratorTabs>("Class")
     const generatorTabs: GeneratorTabs[] = [

@@ -11,7 +11,7 @@ import UnlockedSideIcon from '../../assets/ui-icons/unlocked-side.svg?react'
 
 
 
-export const CharacterGenerator = ({}) => {
+export const CharacterGenerator = () => {
 
     const { partyResult, setPartyResult, lockedMembers, setLockedMembers, getUnlockedMembers, hasRolled, setHasRolled} = useGeneratorContext()
 
@@ -43,8 +43,8 @@ export const CharacterGenerator = ({}) => {
         const result = getCharacters(unlockedMembers)
 
         const newParty = party.map(mbr => {
-            let id = mbr.characterId
-            let memberResult = result.find(char => char.characterId == id)
+            const id = mbr.characterId
+            const memberResult = result.find(char => char.characterId == id)
 
             if (memberResult) {
             return {   ...mbr,

@@ -48,14 +48,14 @@ export function rerollSubclass (cls: Bg3ClassId) {
 
 export function getPartyClasses (party: PartyMember[]) {
 
-  let result = []
+  const result = []
 
   for (let i = 0; i < party.length; i++) {
-    let rolledClass = randItem(classArr)
-    let subclasses = BG3_Classes[rolledClass].subclasses as Record<string, { name: string }>
-    let rolledSubclass = randItem(Object.keys(subclasses))
+    const rolledClass = randItem(classArr)
+    const subclasses = BG3_Classes[rolledClass].subclasses as Record<string, { name: string }>
+    const rolledSubclass = randItem(Object.keys(subclasses))
 
-    let memberResult = {
+    const memberResult = {
         characterId: party[i].characterId,
         displayName: party[i].displayName,
         classId: rolledClass,
@@ -70,7 +70,7 @@ export function getPartyClasses (party: PartyMember[]) {
 
 export function getCharacters (party: PartyMember[])  {
 
-  let result = []
+  const result = []
   const partyIds = party.map(mbr => mbr.characterId)
   const includesDurge = partyIds.includes("durge")
 
@@ -78,19 +78,19 @@ export function getCharacters (party: PartyMember[])  {
 
   for (let i = 0; i < party.length; i++) {
 
-    let id = party[i].characterId
+    const id = party[i].characterId
     
     if (!companionNames.includes(party[i].displayName)) {
-      let rolledRace = randItem(raceArr)
+      const rolledRace = randItem(raceArr)
       let raceId = rolledRace
 
       console.log(raceId)
 
-      let subraces = Bg3_Races[rolledRace].subraces
+      type Subraces = (typeof Bg3_Races)[typeof rolledRace]['subraces']
       let rolledSubrace = null
 
       if (Object.keys(Bg3_Races[rolledRace].subraces).length > 0) {
-        let subraceArr = Object.keys(Bg3_Races[rolledRace].subraces) as (keyof typeof subraces)[]
+        const subraceArr = Object.keys(Bg3_Races[rolledRace].subraces) as (keyof Subraces)[]
           rolledSubrace = randItem(subraceArr)
           raceId = rolledSubrace
       }
@@ -101,11 +101,11 @@ export function getCharacters (party: PartyMember[])  {
           backgrounds = backgrounds.filter(bkg => bkg !== "haunted-one")
         }
 
-      let rolledBackground = randItem(backgrounds)
+      const rolledBackground = randItem(backgrounds)
 
       const memberObj = party.find(obj => obj.characterId == id)
 
-      let memberResult = {
+      const memberResult = {
         ...memberObj,
         raceId: raceId,
         backgroundId: rolledBackground
@@ -113,8 +113,8 @@ export function getCharacters (party: PartyMember[])  {
 
       result.push(memberResult)
     } else {
-      let memberObj = party.find(obj => obj.characterId == id)
-      let memberResult = {...memberObj, ...companionBackgrounds[id]}
+      const memberObj = party.find(obj => obj.characterId == id)
+      const memberResult = {...memberObj, ...companionBackgrounds[id]}
 
       result.push(memberResult)
     }
@@ -155,12 +155,12 @@ export function new_getRace(memberName: string) {
     return companionBackgrounds[memberName].raceId
   } 
 
-  let rolledRace: Bg3RaceId = randItem(raceArr)
+  const rolledRace: Bg3RaceId = randItem(raceArr)
 
-  let subraces = Object.keys(Bg3_Races[rolledRace].subraces)
+  const subraces = Object.keys(Bg3_Races[rolledRace].subraces)
 
   if (subraces.length > 0) {
-    let subraceArr = subraces as (keyof typeof subraces)[]
+    const subraceArr = subraces as (keyof typeof subraces)[]
     return randItem(subraceArr)
   } 
 
@@ -197,7 +197,7 @@ export function getStats(useRecommended: boolean, cls: Bg3ClassId) {
 
   let statPool: number = 27
   let statPointer: number = 0
-  let statResults = {...defaultStats}
+  const statResults = {...defaultStats}
 
   while (statPool > 0) {
     if (statPool < 7) {
@@ -234,7 +234,7 @@ export function getStats(useRecommended: boolean, cls: Bg3ClassId) {
     }
   }
   const plusTwo: Ability = getRandom(stats)
-  let filtered = stats.filter(abil => abil != plusTwo)
+  const filtered = stats.filter(abil => abil != plusTwo)
   const plusOne: Ability = getRandom(filtered)
 
   statResults[plusTwo] += 2

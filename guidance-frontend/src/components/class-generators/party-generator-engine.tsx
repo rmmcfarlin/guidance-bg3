@@ -1,6 +1,6 @@
 import { BG3_Classes, type Bg3ClassId } from "../../types/bg3-classes"
 
-export function getRandom (arr: any[]) {
+export function getRandom<T>(arr: readonly T[]): T {
     const randIndex: number = Math.floor(Math.random() * arr.length)
     return arr[randIndex]
 }
