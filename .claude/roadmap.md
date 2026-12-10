@@ -42,7 +42,7 @@
 - [x] Clear the ESLint errors (36 → 0). Fixed 32 in code; turned off `react-refresh/only-export-components` for `src/context-providers/` only
 - [x] Remove stray `console.log`s (6 removed; 2 "shouldn't happen" messages in `class-subclass-generator.tsx` are now `console.error`)
 - [x] Add `.claude/settings.local.json` to `.gitignore` (and stop tracking the root `.DS_Store`, which was committed before it was ignored)
-- [ ] Verify the production build in a browser: roll, reroll, lock, add and remove members
+- [x] Verify the production build in a browser: roll, reroll, lock, add and remove members (clean rebuild, 1440px: party roll, lock held through 3 rerolls, single class and subclass reroll, Character roll, 200-roll Durge/Haunted One check, remove member, light theme, no console output)
 
 ### Phase 2: Finish the core randomizer
 - [ ] Merge into one engine module and delete `party-generator-engine.tsx` and the unused `new_*` functions
@@ -63,15 +63,18 @@
 - [ ] Update `README.md`
 
 ### Phase 4: Deploy (Vercel)
-- [ ] **(You)** Sign in to Vercel with GitHub and import `rmmcfarlin/guidance-bg3`: root directory `guidance-frontend`, framework Vite, build `npm run build`, output `dist`
+- [x] **(You)** Sign in to Vercel with GitHub and import `rmmcfarlin/guidance-bg3`: root directory `guidance-frontend`, framework Vite, build `npm run build`, output `dist`
 - [ ] Preview deploy from `claude-frontend`; test on desktop and phone
-- [ ] **(You)** Buy the custom domain, or choose one you already own
+- [x] **(You)** Buy the custom domain: **guidancebg3.com** (serve on `www.guidancebg3.com`, with the bare domain redirecting to `www`)
 - [ ] **(You)** Add the domain in Vercel → Project → Domains, and set the DNS records Vercel lists (A record for the apex, CNAME for `www`)
 - [ ] Merge `claude-frontend` → `main`; production deploy runs automatically
 - [ ] Smoke test on the custom domain over HTTPS, and check that a shared link opens the same party
 
 ## Found along the way
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
+- **Bug: a member locked on the Class tab disappears from the Character tab.** Both tabs share `lockedMembers`, so a Character roll skips them, and a card only renders once a member has `raceId` and `backgroundId`. Lock Durge on Class, roll Character, and Durge has no card. Existing behavior (present before this branch). Options: separate locks per tab, or have Character rolls fill in missing race and background even for locked members.
+- **Game-rule question: Durge's race is fixed to White Dragonborn** (`bg3-races.ts:170`). In BG3 the Dark Urge's race is chosen by the player (White Dragonborn is the default preset), so it should probably roll a random race like Tav while keeping the Haunted One background.
+- The theme dropdowns in Settings stay open after picking an option.
 - **The sidebar footer hard-codes your full name** (`profile-footer.tsx:44`, "Ryan McFarlin"), and its menu has placeholder Profile and Logout entries. It would show on the public site. Handle it with the Phase 2 "hide placeholders" item: replace or remove the footer, keeping a way into Settings.
 - The remove button in `party-selector-sidebar.tsx` has `id={`${member} delete button`}`. `member` is an object, so every button gets the same id: `"[object Object] delete button"`. Harmless today (nothing looks it up), but duplicate ids are invalid HTML. Use `memberId`.
 - `getRandom` exists in 3 places (`global-functions/get-random.ts`, which nothing uses; `party-generator-engine.tsx`; and `randItem` in `generator-engine.tsx`). Merge them when the engines are merged in Phase 2.
