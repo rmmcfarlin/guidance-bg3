@@ -30,7 +30,7 @@ A Baldur's Gate 3 party randomizer. Frontend only: React 19, Vite 7, Tailwind 4,
 ### Verification (before marking an item done)
 - `npm run build` passes, and lint introduces no new errors.
 - Tests pass, once Vitest is set up in Phase 2.
-- For UI changes: check in the browser with `vite preview` (the production build), not only the dev server.
+- For UI changes: check in the browser with `vite preview` (the production build), not only the dev server. Check at **desktop size (1440px wide)** and compare against `npm run dev` for the same screen. Production-only CSS bugs can look like a narrow-screen layout.
 - If something can't be verified, say so in the check-in. Don't check the item off.
 
 ### Ask first

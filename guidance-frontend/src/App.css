@@ -125,15 +125,15 @@
   --color-background-portrait: var(--color-background-portrait);
   --color-sidebar-button-hover: var(--color-sidebar-button-hover);
 
-  --color-button-primary: var(--color-button-primary:);
+  --color-button-primary: var(--color-button-primary);
   --color-button-secondary: var(--color-button-secondary);
   --color-button-text: var(--color-button-text);
   --color-button-hover: var(--color-button-hover);
   --color-button-secondary-hover: var(--color-button-secondary-hover);
   --color-button-active: var(--color-button-active);
   --color-tab-button-active: var(--color-tab-button-active);
-  --color-button-text-dark: var(--color-button-text-dark:);
-  --color-bg-menu-dropdown: var(--color-bg-menu-dropdown:);
+  --color-button-text-dark: var(--color-button-text-dark);
+  --color-bg-menu-dropdown: var(--color-bg-menu-dropdown);
   --color-background-char-sheet-primary: var(--color-background-char-sheet-primary);
   --color-background-char-sheet-secondary: var(--color-background-char-sheet-secondary);
   --color-accent-border: var(--color-accent-border);

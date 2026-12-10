@@ -38,6 +38,7 @@
 - [x] Remove the dead code causing the 9 `tsc` errors; `npm run build` passes
 - [x] Fix the `portrait-Halsin.png` filename case
 - [x] Load subclass icons with `import.meta.glob` so Vite bundles them; confirm they show in `vite preview`
+- [x] Fix the 3 `var(--x:)` typos in `App.css`'s `@theme` block. In production, Lightning CSS discarded Tailwind's theme variables (spacing, text sizes, radius, font weights), so the built site was unstyled
 - [ ] Clear the ESLint errors, or the ones that matter, and relax the rules that are just noise
 - [ ] Remove stray `console.log`s
 - [ ] Add `.claude/settings.local.json` to `.gitignore`
@@ -71,6 +72,8 @@
 
 ## Found along the way
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
+- `settings-menu-main.css` does `@import '../../App.css'`, which runs all of Tailwind a second time. The production CSS has every layer twice (~2× the CSS size). It isn't needed, since `App.css` is already loaded globally; use `@reference` if `@apply` is ever needed there.
+- The `@theme` block in `App.css` defines each color as a reference to itself (`--color-text-primary: var(--color-text-primary)`). It works because the `[data-main-theme]` selectors override them, but it's circular. Worth restructuring when themes are next touched.
 - `src/assets/subclass-icons/gale-avatar.png` isn't used anywhere but still ships in the build (~1 file). Delete it or move it out of `subclass-icons/`.
 
 ---
