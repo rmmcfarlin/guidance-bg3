@@ -36,7 +36,7 @@
 
 ### Phase 1: Make it deployable (blockers)
 - [x] Remove the dead code causing the 9 `tsc` errors; `npm run build` passes
-- [x] Fix the `portrait-Halsin.png` filename case
+- [x] Fix filename case in git: `portrait-Halsin.png`, then 28 more assets git still tracked under old casing (portraits, class icons, 8 subclass icons). The first Vercel build failed on `portrait-Astarion.png`. Disk and code had the new casing, but `core.ignorecase=true` on macOS meant git never recorded case-only renames
 - [x] Load subclass icons with `import.meta.glob` so Vite bundles them; confirm they show in `vite preview`
 - [x] Fix the 3 `var(--x:)` typos in `App.css`'s `@theme` block. In production, Lightning CSS discarded Tailwind's theme variables (spacing, text sizes, radius, font weights), so the built site was unstyled
 - [x] Clear the ESLint errors (36 → 0). Fixed 32 in code; turned off `react-refresh/only-export-components` for `src/context-providers/` only
@@ -72,6 +72,7 @@
 
 ## Found along the way
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
+- **Guard against case-only renames recurring:** either set `git config core.ignorecase false` in this repo, so git notices case-only renames on macOS, or add a CI step (in the GitHub Action) that runs `npm run build` on Linux for every push. CI is the more reliable guard, since it fails exactly like Vercel does.
 - **Bug: a member locked on the Class tab disappears from the Character tab.** Both tabs share `lockedMembers`, so a Character roll skips them, and a card only renders once a member has `raceId` and `backgroundId`. Lock Durge on Class, roll Character, and Durge has no card. Existing behavior (present before this branch). Options: separate locks per tab, or have Character rolls fill in missing race and background even for locked members.
 - **Game-rule question: Durge's race is fixed to White Dragonborn** (`bg3-races.ts:170`). In BG3 the Dark Urge's race is chosen by the player (White Dragonborn is the default preset), so it should probably roll a random race like Tav while keeping the Haunted One background.
 - The theme dropdowns in Settings stay open after picking an option.
