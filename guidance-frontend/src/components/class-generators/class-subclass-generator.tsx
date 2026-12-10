@@ -6,6 +6,7 @@ import { type PartyMember } from "../../types/bg3-partymember"
 import { type ClassRollResult } from "../../context-providers/generator-provider"
 import { useClickOutside } from "../../hooks/use-click-outside"
 import { getDisplayName } from "../../global-functions/parse-display-name"
+import { getSubclassIcon, placeholderIcon } from "../../global-functions/get-subclass-icon"
 import "./class-generator.css"
 import D20svg from '../../assets/ui-icons/d20.svg?react'
 import LockedIcon from '../../assets/ui-icons/locked.svg?react'
@@ -113,12 +114,8 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
     }
 
     const getIcon = (subClass: string) => {
-        if (hasRolled) {
-            return `../../assets/subclass-icons/${subClass}.png`
-        } else {
-            return `../../assets/subclass-icons/swords-icon.svg`
-        }
-    } 
+        return hasRolled ? getSubclassIcon(subClass) : placeholderIcon
+    }
 
     const handleSetRerollDropdown = (member: PartyMember) => {
         if (member == showReroll) {
@@ -174,8 +171,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                         const memberSubclassId = member.subclassId
                         const memberSubclassName = memberSubclassId ? getDisplayName(memberSubclassId) : memberSubclassId
                         
-                        const iconPath = getIcon(memberSubclassId)
-                        const useIcon = new URL(`${iconPath}`, import.meta.url).href
+                        const useIcon = getIcon(memberSubclassId)
 
                         const rerollDropdownClass = handleRerollDropdownClass(member)
                         const locked = getLockIcon(memberId)

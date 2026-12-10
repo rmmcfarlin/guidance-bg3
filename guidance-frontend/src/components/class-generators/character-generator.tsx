@@ -1,5 +1,6 @@
 import { useGeneratorContext, type PartyResult } from "../../context-providers/generator-provider"
 import { getDisplayName } from "../../global-functions/parse-display-name"
+import { getSubclassIcon, placeholderIcon } from "../../global-functions/get-subclass-icon"
 import { getCharacters } from "./generator-engine"
 import { StatsDisplay } from "../ui-components/stats-display"
 import { TagsContainer } from "../ui-components/tag-container"
@@ -73,12 +74,8 @@ export const CharacterGenerator = ({}) => {
     }
 
     const getIcon = (subClass: string) => {
-        if (hasRolled) {
-            return `../../assets/subclass-icons/${subClass}.png`
-        } else {
-            return `../../assets/subclass-icons/swords-icon.svg`
-        }
-    } 
+        return hasRolled ? getSubclassIcon(subClass) : placeholderIcon
+    }
 
     const getLockIcon = (memberId: string) => {
         return lockedMembers.includes(memberId)
@@ -103,8 +100,7 @@ export const CharacterGenerator = ({}) => {
                         const stats = defaultStats
                         // const skills = placeholderSkills
 
-                        const iconPath = getIcon(subclassId)
-                        const useIcon = new URL(`${iconPath}`, import.meta.url).href
+                        const useIcon = getIcon(subclassId)
 
                         const locked = getLockIcon(characterId)
 

@@ -14,7 +14,7 @@
 
 ### Not done or broken
 - **The production build fails** (`npm run build`). `tsc -b` stops on 9 unused-variable errors (`noUnusedLocals`). Vite on its own builds fine.
-- **Subclass icons break in production.** `class-subclass-generator.tsx:178` and `character-generator.tsx:121` build the image path as a string variable and pass it to `new URL(variable, import.meta.url)`, which Vite can't resolve at build time. None of the 69 icons end up in `dist/`.
+- **Subclass icons break in production.** `class-subclass-generator.tsx:178` and `character-generator.tsx:121` build the image path as a string variable and pass it to `new URL(variable, import.meta.url)`, which Vite can't resolve at build time. None of the 58 icons end up in `dist/`.
 - **The Linux build fails on filename case.** The import is `portrait-Halsin.png` but the file is `portrait-halsin.png`. macOS ignores the difference; Vercel and Netlify won't.
 - **The Build tab** shows in the tab list but renders nothing. The stats and skills shown on the Character cards are placeholders (`defaultStats`, hard-coded skill lists).
 - **`getStats()`** (random point-buy) isn't wired up yet, and it has an infinite-loop bug (line 214: `continue` without changing `roll`) plus a way to overspend the 27-point budget.
@@ -37,7 +37,7 @@
 ### Phase 1: Make it deployable (blockers)
 - [x] Remove the dead code causing the 9 `tsc` errors; `npm run build` passes
 - [x] Fix the `portrait-Halsin.png` filename case
-- [ ] Load subclass icons with `import.meta.glob` so Vite bundles them; confirm they show in `vite preview`
+- [x] Load subclass icons with `import.meta.glob` so Vite bundles them; confirm they show in `vite preview`
 - [ ] Clear the ESLint errors, or the ones that matter, and relax the rules that are just noise
 - [ ] Remove stray `console.log`s
 - [ ] Add `.claude/settings.local.json` to `.gitignore`
@@ -71,6 +71,7 @@
 
 ## Found along the way
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
+- `src/assets/subclass-icons/gale-avatar.png` isn't used anywhere but still ships in the build (~1 file). Delete it or move it out of `subclass-icons/`.
 
 ---
 
