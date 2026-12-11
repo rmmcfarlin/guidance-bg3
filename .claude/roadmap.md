@@ -52,7 +52,7 @@ _Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 
 - [x] Class tab rows: fixed height, subclass names clamped to 2 lines with room reserved for the icons (fixes "Swarmkeeper" running under the d20 and lock)
 - [x] The Roll/results card no longer stretches to the sidebar's height (adding a member shouldn't move the Roll button)
 - [x] Fonts: load only Karla, in the weights actually used, instead of 13 families, with a metric-matched fallback to limit reflow when it swaps in
-- [ ] Re-measure with the same steps: load CLS stays under 0.1, interaction shift total well below the 0.68 baseline
+- [x] Re-measure with the same steps: load CLS 0.009 → **0**; interaction shift total 0.68 → **0.059** (add members 0.002 each, Class roll 0.033, Character roll 0.021). The Character roll's drop is partly because stacked cards now push the Roll button off-screen, where shifts don't count
 
 ### Phase 2: Finish the core randomizer
 - [ ] Merge into one engine module and delete `party-generator-engine.tsx` and the unused `new_*` functions
@@ -65,6 +65,7 @@ _Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 
 - [ ] Hide the Build tab, the Archives and Camp sidebar items, and the Profile tab
 
 ### Phase 3: Mobile layout (below `lg`; desktop unchanged)
+_Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes the Character cards, re-check them at 375px._
 - [x] Party portraits as a horizontal row under the tabs (scrolls sideways for large parties), content full width
 - [x] Character cards stacked full width, with normal page scroll. Fix stat label spacing ("STRDEXCON…" currently runs together)
 - [x] Add-member menu as a bottom sheet: grid of portrait buttons, tap outside to close
@@ -88,6 +89,10 @@ _Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 
 
 ## Found along the way
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
+
+- **Character tab on phones: the Roll button sits below all the cards.** With 4 members the page is ~3100px tall, so rerolling means scrolling to the bottom. Options: a sticky Roll button, or Roll above the cards (UI decision)
+- **The fixed hamburger overlaps content on phones when scrolled** (portrait row, card tops). Could get a solid background or hide on scroll-down
+- `TagsContainer` renders its tags without a `key` (React warns in dev). Phase 2 replaces these placeholder lists anyway
 - **Guard against case-only renames recurring:** either set `git config core.ignorecase false` in this repo, so git notices case-only renames on macOS, or add a CI step (in the GitHub Action) that runs `npm run build` on Linux for every push. CI is the more reliable guard, since it fails exactly like Vercel does.
 - **Bug: a member locked on the Class tab disappears from the Character tab.** Both tabs share `lockedMembers`, so a Character roll skips them, and a card only renders once a member has `raceId` and `backgroundId`. Lock Durge on Class, roll Character, and Durge has no card. Existing behavior (present before this branch). Options: separate locks per tab, or have Character rolls fill in missing race and background even for locked members.
 - **Game-rule question: Durge's race is fixed to White Dragonborn** (`bg3-races.ts:170`). In BG3 the Dark Urge's race is chosen by the player (White Dragonborn is the default preset), so it should probably roll a random race like Tav while keeping the Haunted One background.
