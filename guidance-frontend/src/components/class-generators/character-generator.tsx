@@ -2,9 +2,6 @@ import { useGeneratorContext, type PartyResult } from "../../context-providers/g
 import { getDisplayName } from "../../global-functions/parse-display-name"
 import { getSubclassIcon, placeholderIcon } from "../../global-functions/get-subclass-icon"
 import { getCharacters } from "./generator-engine"
-import { StatsDisplay } from "../ui-components/stats-display"
-import { TagsContainer } from "../ui-components/tag-container"
-import { defaultStats } from "../../types/bg3-build-info/bg3-stats"
 import D20svg from '../../assets/ui-icons/d20.svg?react'
 import LockedIcon from '../../assets/ui-icons/locked.svg?react'
 import UnlockedSideIcon from '../../assets/ui-icons/unlocked-side.svg?react'
@@ -16,7 +13,7 @@ export const CharacterGenerator = () => {
     const { partyResult, setPartyResult, lockedMembers, setLockedMembers, getUnlockedMembers, hasRolled, setHasRolled} = useGeneratorContext()
 
     // tailwind classes
-    const charOutputWrapperClass: string = "w-full max-w-md lg:max-w-none lg:w-auto lg:min-w-[225px] lg:min-h-175 flex items-center justify-center p-4 lg:mr-6 lg:last:mr-0"
+    const charOutputWrapperClass: string = "w-full max-w-md lg:max-w-none lg:w-auto lg:min-w-[225px] flex items-center justify-center p-4 lg:mr-6 lg:last:mr-0"
     const charOutputWrapperBg: string = "bg-radial from-background-char-sheet-primary to-background-char-sheet-secondary"
     const charOutputInner: string = "size-[100%] flex flex-col items-center border-1 border-accent-border p-5"
     const charOutputInnerBg: string = "bg-radial from-background-char-sheet-primary to-background-char-sheet-secondary"
@@ -30,15 +27,7 @@ export const CharacterGenerator = () => {
     // Desktop: an ordinary button under the row of cards.
     const rollBarClass: string = "sticky bottom-0 z-10 w-full flex justify-center mt-5 py-3 bg-background-main/90 backdrop-blur-sm lg:static lg:py-0 lg:bg-transparent lg:backdrop-blur-none"
   
-    const statsContainerClass: string = "w-full flex justify-evenly gap-2 lg:gap-1 mt-8"
-    const statsHeaderClass: string = "text-text-dark-secondary lg:text-sm text-center"
-    const statsNumberClass: string = "text-text-light text-center"
 
-    const proficiencyWrapperClass: string = "flex flex-col items-center mt-8"
-    const proficiencyHeaderClass: string = "text-text-dark-secondary text-lg"
-    const proficiencyOutputClass: string = "flex flex-wrap w-[75%] justify-evenly gap-3 mt-3"
-    const proficiencyClass: string = "text-text-light text-s"
-    const weaponProficiencyWrapperClass: string = "flex flex-col items-center my-8"
 
 
     const handleGetCharacters = (party: PartyResult) => {
@@ -85,8 +74,6 @@ export const CharacterGenerator = () => {
         return lockedMembers.includes(memberId)
     }
 
-    const placeholderSkills = ["Sleight of Hand", "Deception", "Persuasion", "Stealth"]
-    const placeholderWeaponSkills = ["Simple Weapons", "Hand Crossbows", "Light Armor", "Daggers", "Rapiers"]
     
     if (partyResult) return(
         <div className="flex flex-col items-center w-full">
@@ -99,8 +86,6 @@ export const CharacterGenerator = () => {
                         const subclassName = getDisplayName(subclassId)
                         const raceName = getDisplayName(raceId)
                         const backgroundName = getDisplayName(backgroundId)
-                        const stats = defaultStats
-                        // const skills = placeholderSkills
 
                         const useIcon = getIcon(subclassId)
 
@@ -125,28 +110,6 @@ export const CharacterGenerator = () => {
                                     <p className="text-2xl font-bold">{className}</p>
                                     <p>{subclassName}</p>
                                 </div>
-                                    <StatsDisplay
-                                        statsContainerClass={statsContainerClass}
-                                        statsHeaderClass={statsHeaderClass}
-                                        statsNumberClass={statsNumberClass}
-                                        charStats={stats}
-                                    />
-                                    <TagsContainer
-                                        tagWrapperClass={proficiencyWrapperClass}
-                                        tagHeaderClass={proficiencyHeaderClass}
-                                        tagOutputClass={proficiencyOutputClass}
-                                        tagClass={proficiencyClass}
-                                        tagHeader={"Skill Proficiencies"}
-                                        tagArr={placeholderSkills}
-                                    />
-                                    <TagsContainer
-                                        tagWrapperClass={weaponProficiencyWrapperClass}
-                                        tagHeaderClass={proficiencyHeaderClass}
-                                        tagOutputClass={proficiencyOutputClass}
-                                        tagClass={proficiencyClass}
-                                        tagHeader={"Weapon Proficiencies"}
-                                        tagArr={placeholderWeaponSkills}
-                                    />
                               </div>
                             </div>
                         )

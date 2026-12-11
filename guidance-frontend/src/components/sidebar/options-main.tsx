@@ -1,12 +1,12 @@
 import PrismIcon from '../../assets/prism.svg?react'
-import BookIcon from '../../assets/ui-icons/book.svg?react'
-import FireIcon from '../../assets/ui-icons/campfire.svg?react'
+import SettingsSVG from '../../assets/ui-icons/settings.svg?react'
 
 interface SidebarOptionProps {
     sidebarExpanded: boolean
+    onOpenSettings: () => void
 }
 
-export const SidebarOptions = ({ sidebarExpanded }: SidebarOptionProps ) => {
+export const SidebarOptions = ({ sidebarExpanded, onOpenSettings }: SidebarOptionProps ) => {
 
     const optionIconClass: string = `w-7 stroke-text-primary mr-5`
     const optionButtonClass: string = `text-text-primary text-xl w-full flex items-center justify-left pl-5 pt-5 pb-5 hover:bg-sidebar-button-hover`
@@ -22,18 +22,11 @@ export const SidebarOptions = ({ sidebarExpanded }: SidebarOptionProps ) => {
                     <p className={optionSubtitleClass}>Roll your class, character, or build</p>
                 </div>
             </button>
-            <button className={optionButtonClass}>
-                <BookIcon className={`${optionIconClass} stroke-12`} />
+            <button className={optionButtonClass} onClick={onOpenSettings}>
+                <SettingsSVG className="w-7 fill-text-primary mr-5" />
                 <div className="flex flex-col items-start">
-                    <p>Archives</p>
-                    <p className={optionSubtitleClass}>Browse curated builds and parties</p>
-                </div>
-            </button>
-            <button className={optionButtonClass}>
-                <FireIcon className={`${optionIconClass} stroke-15`} />
-                <div className="flex flex-col items-start">
-                    <p>Camp</p>
-                    <p className={optionSubtitleClass}>View your saved characters and parties</p>
+                    <p>Settings</p>
+                    <p className={optionSubtitleClass}>Theme and accent colors</p>
                 </div>
             </button>
         </div>

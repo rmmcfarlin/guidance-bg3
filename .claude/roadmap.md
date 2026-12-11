@@ -62,7 +62,7 @@ _Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 
 - [ ] Wire stats and skills into the Character cards; remove `defaultStats` and the placeholder skill lists
 - [ ] Decide what the "weapon proficiencies" section on the cards shows (class proficiencies come from the rules) or remove it
 - [ ] Add a no-duplicate-classes toggle in Settings, applied to party rolls and single rerolls, plus tests
-- [ ] Hide the Build tab, the Archives and Camp sidebar items, and the Profile tab
+- [x] Hide the Build tab, the Archives and Camp sidebar items, and the Profile tab. Also removed the profile footer (hard-coded name, placeholder Profile/Logout); Settings now opens from a sidebar entry. Character cards no longer show the placeholder stats, skills and weapon proficiencies (all characters showed the same values); they come back when Phase 2 wires in real ones
 
 ### Phase 3: Mobile layout (below `lg`; desktop unchanged)
 _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes the Character cards, re-check them at 375px._
@@ -72,6 +72,11 @@ _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes 
 - [x] Class tab: d20, lock and reroll-menu tap targets at least 44px (currently 20px)
 - [x] Character tab: sticky Roll bar at the bottom of the screen, so rerolling doesn't mean scrolling past every card (decided 2026-12-10)
 - [ ] **(You)** Test on your real phones via the Vercel preview URL
+
+### Post-launch hotfixes (2026-12-10)
+- [x] Hide unfinished features (see the Phase 2 "hide" item)
+- [x] Class tab rows: "Shadowheart" wrapped mid-word on an iPhone 14 Pro Max (430px). Below `xl` (1280px) the member's name now sits above the class inside the text block, so the text gets the row's full width; the separate name column only appears at `xl` and up. Same change fixes 1024–1279px, where names wrapped to fragments in the narrow card
+- [x] Class tab text sizes up: phones class 14→18px, subclass 12→14px; desktop name 20→24px, class 24→30px, subclass 20→24px. Rows 84→88px (phones) and 113→124px (desktop) to fit
 
 ### Phase 4: Launch polish
 - [ ] Shareable party link: encode the party (members, class, subclass, race, background, stats, skills) in the URL hash, restore it on load, add a "Copy link" button
@@ -92,12 +97,11 @@ _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes 
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
 
 - **The fixed hamburger overlaps content on phones when scrolled** (portrait row, card tops). Could get a solid background or hide on scroll-down
-- `TagsContainer` renders its tags without a `key` (React warns in dev). Phase 2 replaces these placeholder lists anyway
+- `TagsContainer` renders its tags without a `key` (React warns in dev). Not rendered right now; fix it when Phase 2 brings skills back
 - **Guard against case-only renames recurring:** either set `git config core.ignorecase false` in this repo, so git notices case-only renames on macOS, or add a CI step (in the GitHub Action) that runs `npm run build` on Linux for every push. CI is the more reliable guard, since it fails exactly like Vercel does.
 - **Bug: a member locked on the Class tab disappears from the Character tab.** Both tabs share `lockedMembers`, so a Character roll skips them, and a card only renders once a member has `raceId` and `backgroundId`. Lock Durge on Class, roll Character, and Durge has no card. Existing behavior (present before this branch). Options: separate locks per tab, or have Character rolls fill in missing race and background even for locked members.
 - **Game-rule question: Durge's race is fixed to White Dragonborn** (`bg3-races.ts:170`). In BG3 the Dark Urge's race is chosen by the player (White Dragonborn is the default preset), so it should probably roll a random race like Tav while keeping the Haunted One background.
 - The theme dropdowns in Settings stay open after picking an option.
-- **The sidebar footer hard-codes your full name** (`profile-footer.tsx:44`, "Ryan McFarlin"), and its menu has placeholder Profile and Logout entries. It would show on the public site. Handle it with the Phase 2 "hide placeholders" item: replace or remove the footer, keeping a way into Settings.
 - The remove button in `party-selector-sidebar.tsx` has `id={`${member} delete button`}`. `member` is an object, so every button gets the same id: `"[object Object] delete button"`. Harmless today (nothing looks it up), but duplicate ids are invalid HTML. Use `memberId`.
 - `getRandom` exists in 3 places (`global-functions/get-random.ts`, which nothing uses; `party-generator-engine.tsx`; and `randItem` in `generator-engine.tsx`). Merge them when the engines are merged in Phase 2.
 - `settings-menu-main.css` does `@import '../../App.css'`, which runs all of Tailwind a second time. The production CSS has every layer twice (~2× the CSS size). It isn't needed, since `App.css` is already loaded globally; use `@reference` if `@apply` is ever needed there.
