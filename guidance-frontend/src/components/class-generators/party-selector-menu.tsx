@@ -5,6 +5,7 @@ import { getDisplayName } from "../../global-functions/parse-display-name"
 import { useGeneratorContext, type CompanionName } from "../../context-providers/generator-provider"
 import { type PartyMember } from "../../types/bg3-partymember"
 import { getClass } from "./generator-engine"
+import { getPortrait } from "../../global-functions/get-portrait"
 
 interface PartySelectorMenuProps {
     partyMenuClass: string
@@ -22,7 +23,11 @@ export const PartySelectorMenu = ({ partyMenuClass, setShowPartyDropdown, hasRol
 
     useClickOutside(ref, () => setShowPartyDropdown(false))
 
-    const partyDropdownClass = `w-[100%] p-1 flex flex-col`
+    const partyDropdownClass = `w-[100%] p-1 hidden lg:flex flex-col`
+    const sheetHandleClass = "w-10 h-1 rounded-full bg-text-primary/40 mx-auto mb-3 lg:hidden"
+    const sheetGridClass = "grid grid-cols-4 gap-3 mt-4 lg:hidden"
+    const sheetOptionClass = "flex flex-col items-center gap-1 text-text-primary text-sm min-h-11"
+    const sheetPortraitClass = "w-full p-0.5 bg-accent-border"
     const partyButtonClass = "w-full text-text-primary rounded-xl text-center hover:bg-button-hover hover:text-button-text py-4 mt-3"
     
     const handleNewPartyMember = (name: CompanionName) => {
@@ -85,7 +90,18 @@ export const PartySelectorMenu = ({ partyMenuClass, setShowPartyDropdown, hasRol
 
     return(
         <div id="edit-party-menu-wrapper" className={partyMenuClass} ref={ref}>
-            <p className="text-text-primary font-bold">Add Party Member</p>
+            <div className={sheetHandleClass}></div>
+            <p className="text-text-primary font-bold text-center lg:text-left">Add Party Member</p>
+            <div className={sheetGridClass}>
+                {partyOptions.map(option => (
+                    <button key={option} type="button" className={sheetOptionClass} onClick={() => handleNewPartyMember(option)}>
+                        <span className={sheetPortraitClass}>
+                            <img src={getPortrait(option)} width={150} height={200} alt="" className="w-full border-[1px] border-black" />
+                        </span>
+                        {option}
+                    </button>
+                ))}
+            </div>
             <OptionDropdown
                 options={partyOptions}
                 containerClass={partyDropdownClass}

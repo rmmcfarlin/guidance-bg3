@@ -36,7 +36,8 @@ export const PartySelectorSidebar = ({ hasRolled }: PartySelectorSidebarProps) =
     const portraitWrapper: string = "w-[50px] shrink-0 lg:w-[75px] p-0.5 bg-accent-border flex flex-col items-center lg:mb-5"
     const characterPortraitIcon: string = "w-full border-[1px] border-black"
     const removePartymemberButtonClass: string = 'size-full bg-[#8E2A1F] hover:bg-[#B33A2C] text-[#F1E9DA] left-1 p-1 z-10'
-    const partyMenuClass: string = `${showPartyDropdown ? '' : 'hidden'} bg-bg-menu-dropdown rounded-xl p-2 max-h-[20rem] overflow-scroll w-40 absolute left-25 z-10`
+    const partyMenuClass: string = `${showPartyDropdown ? '' : 'hidden'} bg-bg-menu-dropdown z-30 fixed left-0 right-0 bottom-0 max-h-[75dvh] overflow-y-auto rounded-t-2xl p-4 pb-8 lg:absolute lg:left-25 lg:right-auto lg:bottom-auto lg:w-40 lg:max-h-[20rem] lg:rounded-xl lg:p-2 lg:z-10`
+    const sheetBackdropClass: string = 'fixed inset-0 bg-black/50 z-20 lg:hidden'
 
     const handleShowPartyMenu = () => {
         setShowPartyDropdown(!showPartyDropdown)
@@ -99,6 +100,7 @@ export const PartySelectorSidebar = ({ hasRolled }: PartySelectorSidebarProps) =
             <div onClick={() => handleShowPartyMenu()} className="w-[50px] h-[66.67px] shrink-0 lg:w-[75px] lg:h-[100px] bg-background-generator-primary flex flex-col items-center justify-center">
                 <PlusCurved className="size-[25px] fill-text-primary" />
             </div>
+            {showPartyDropdown && <div className={sheetBackdropClass}></div>}
             <PartySelectorMenu 
                 partyMenuClass={partyMenuClass}
                 setShowPartyDropdown={setShowPartyDropdown}
