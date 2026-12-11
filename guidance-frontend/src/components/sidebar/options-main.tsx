@@ -1,6 +1,5 @@
 import PrismIcon from '../../assets/prism.svg?react'
 import BookIcon from '../../assets/ui-icons/book.svg?react'
-import SearchIcon from '../../assets/ui-icons/search.svg?react'
 import FireIcon from '../../assets/ui-icons/campfire.svg?react'
 
 interface SidebarOptionProps {

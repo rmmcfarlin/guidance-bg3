@@ -1,3 +1,7 @@
 # private / planning files
 pseudo-code.txt
 .DS_Store
+
+# Claude Code: personal permissions and local settings (shared config like
+# CLAUDE.md, .claude/roadmap.md and .claude/launch.json stays committed)
+.claude/settings.local.json

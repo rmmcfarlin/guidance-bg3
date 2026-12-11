@@ -29,7 +29,6 @@ export const SettingsMenu = ({ settingsProps }: SettingsMenuProps) => {
     
     const handleSetTab = (option: SettingsTabOption) => {
         setSettingsTab(option)
-        console.log(option)
     }
 
     const renderContent = () => {

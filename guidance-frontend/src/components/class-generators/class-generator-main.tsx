@@ -7,7 +7,7 @@ import { useGeneratorContext } from "../../context-providers/generator-provider"
 
 export type GeneratorTabs = "Class" | "Build" | "Character" | "Complete"
 
-export const ClassGeneratorMain = ({}) => {
+export const ClassGeneratorMain = () => {
     
     const [selectedTab, setSelectedTab] = useState<GeneratorTabs>("Class")
     const generatorTabs: GeneratorTabs[] = [
@@ -55,11 +55,11 @@ export const ClassGeneratorMain = ({}) => {
                         setValue={handleSelectTab}
                     />
                 </div>
-                <div className="flex">
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-start">
                     <PartySelectorSidebar
                         hasRolled={hasRolled}
                     />
-                    <div id="generator-content-main" className="flex justify-center h-full w-[90vw] lg:w-full rounded-xl drop-shadow-xl my-auto">
+                    <div id="generator-content-main" className="flex justify-center w-full rounded-xl drop-shadow-xl">
                         {renderContent()}
                     </div>
                 </div>

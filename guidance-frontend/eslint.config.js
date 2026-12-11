@@ -20,4 +20,13 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Provider files intentionally export their useX hook (and shared constants)
+    // next to the Provider component. Cost: editing these files does a full
+    // page reload in dev instead of a hot update.
+    files: ['src/context-providers/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

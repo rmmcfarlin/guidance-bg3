@@ -90,7 +90,7 @@ export const GeneratorProvider = ({ children }: {children: ReactNode}) => {
         if (name !== "Tav") {
             return name.toLowerCase()
         } else {
-            let id = tavIdArr.pop()
+            const id = tavIdArr.pop()
             setTavCounter(prev => prev + 1)
 
             if (id) return id

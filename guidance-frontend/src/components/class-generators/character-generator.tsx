@@ -1,6 +1,7 @@
 import { useGeneratorContext, type PartyResult } from "../../context-providers/generator-provider"
 import { getDisplayName } from "../../global-functions/parse-display-name"
-import { getCharacters, getPartyClasses } from "./generator-engine"
+import { getSubclassIcon, placeholderIcon } from "../../global-functions/get-subclass-icon"
+import { getCharacters } from "./generator-engine"
 import { StatsDisplay } from "../ui-components/stats-display"
 import { TagsContainer } from "../ui-components/tag-container"
 import { defaultStats } from "../../types/bg3-build-info/bg3-stats"
@@ -10,22 +11,27 @@ import UnlockedSideIcon from '../../assets/ui-icons/unlocked-side.svg?react'
 
 
 
-export const CharacterGenerator = ({}) => {
+export const CharacterGenerator = () => {
 
     const { partyResult, setPartyResult, lockedMembers, setLockedMembers, getUnlockedMembers, hasRolled, setHasRolled} = useGeneratorContext()
 
     // tailwind classes
-    const charOutputWrapperClass: string = "min-w-[67vw] md:min-w-[225px] min-h-175 flex items-center justify-center p-4 mr-6 last:mr-0"
+    const charOutputWrapperClass: string = "w-full max-w-md lg:max-w-none lg:w-auto lg:min-w-[225px] lg:min-h-175 flex items-center justify-center p-4 lg:mr-6 lg:last:mr-0"
     const charOutputWrapperBg: string = "bg-radial from-background-char-sheet-primary to-background-char-sheet-secondary"
     const charOutputInner: string = "size-[100%] flex flex-col items-center border-1 border-accent-border p-5"
     const charOutputInnerBg: string = "bg-radial from-background-char-sheet-primary to-background-char-sheet-secondary"
 
     const charSubclassIconClass: string = "w-[200px]"
     const toolbarIconClass: string = "size-[25px]"
-    const buttonPrimaryClass: string = "w-40 h-10 bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover mt-5"
+    // 44px tap area; the negative margin keeps the card layout the same as the bare 25px icon
+    const toolbarButtonClass: string = "size-11 -m-[9.5px] flex items-center justify-center"
+    const buttonPrimaryClass: string = "w-40 h-11 lg:h-10 bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover"
+    // Phones: the Roll bar sticks to the bottom of the screen while the stacked cards scroll past.
+    // Desktop: an ordinary button under the row of cards.
+    const rollBarClass: string = "sticky bottom-0 z-10 w-full flex justify-center mt-5 py-3 bg-background-main/90 backdrop-blur-sm lg:static lg:py-0 lg:bg-transparent lg:backdrop-blur-none"
   
-    const statsContainerClass: string = "max-w-[100%] min-w-[75%] flex justify-evenly mt-8"
-    const statsHeaderClass: string = "text-text-dark-secondary text-l"
+    const statsContainerClass: string = "w-full flex justify-evenly gap-2 lg:gap-1 mt-8"
+    const statsHeaderClass: string = "text-text-dark-secondary lg:text-sm text-center"
     const statsNumberClass: string = "text-text-light text-center"
 
     const proficiencyWrapperClass: string = "flex flex-col items-center mt-8"
@@ -38,26 +44,12 @@ export const CharacterGenerator = ({}) => {
     const handleGetCharacters = (party: PartyResult) => {
         
         const unlockedMembers = getUnlockedMembers(party)
-        let updatedParty = party
-
-        if (!hasRolled) {
-            const partyClasses = getPartyClasses(unlockedMembers)
-            updatedParty = party.map(mbr => {
-                let id = mbr.characterId
-                const memberClass = partyClasses.find(char => char.characterId == id)
-                return{
-                    ...mbr,
-                    classId: memberClass?.classId,
-                    subclassId: memberClass?.subclassId
-                }
-            })
-        }
 
         const result = getCharacters(unlockedMembers)
 
         const newParty = party.map(mbr => {
-            let id = mbr.characterId
-            let memberResult = result.find(char => char.characterId == id)
+            const id = mbr.characterId
+            const memberResult = result.find(char => char.characterId == id)
 
             if (memberResult) {
             return {   ...mbr,
@@ -70,7 +62,6 @@ export const CharacterGenerator = ({}) => {
             }
         })
 
-        console.log(newParty)
         setPartyResult(newParty)
         setHasRolled(true)
     }
@@ -87,12 +78,8 @@ export const CharacterGenerator = ({}) => {
     }
 
     const getIcon = (subClass: string) => {
-        if (hasRolled) {
-            return `../../assets/subclass-icons/${subClass}.png`
-        } else {
-            return `../../assets/subclass-icons/swords-icon.svg`
-        }
-    } 
+        return hasRolled ? getSubclassIcon(subClass) : placeholderIcon
+    }
 
     const getLockIcon = (memberId: string) => {
         return lockedMembers.includes(memberId)
@@ -102,12 +89,10 @@ export const CharacterGenerator = ({}) => {
     const placeholderWeaponSkills = ["Simple Weapons", "Hand Crossbows", "Light Armor", "Daggers", "Rapiers"]
     
     if (partyResult) return(
-        <div className="flex flex-col items-center">
-            <div id="character-output-container" className="flex overflow-x-scroll max-w-[73vw]">
+        <div className="flex flex-col items-center w-full">
+            <div id="character-output-container" className="flex flex-col items-center gap-6 w-full px-4 lg:flex-row lg:items-stretch lg:gap-0 lg:px-0 lg:w-auto lg:overflow-x-auto lg:max-w-[73vw]">
                 {partyResult.map(member => {
                     if (member.classId && member.subclassId && member.raceId && member.backgroundId) {
-
-                        console.log('ye')
 
                         const {characterId, displayName, classId, subclassId, raceId, backgroundId} = member
                         const className = getDisplayName(classId)
@@ -117,8 +102,7 @@ export const CharacterGenerator = ({}) => {
                         const stats = defaultStats
                         // const skills = placeholderSkills
 
-                        const iconPath = getIcon(subclassId)
-                        const useIcon = new URL(`${iconPath}`, import.meta.url).href
+                        const useIcon = getIcon(subclassId)
 
                         const locked = getLockIcon(characterId)
 
@@ -128,15 +112,15 @@ export const CharacterGenerator = ({}) => {
                                   <div id="char-output-toolbar" className="w-[100%] flex items-center justify-between stroke-text-light">
                                     <D20svg className={`${toolbarIconClass} stroke-15`} />
                                     {locked ? 
-                                    <LockedIcon className={`${toolbarIconClass} stroke-7`} onClick={() => handleUnlockPartymember(characterId)} /> : 
-                                    <UnlockedSideIcon className={`${toolbarIconClass} stroke-7`} onClick={() => handleLockPartymember(characterId)} />}
+                                    <button type="button" aria-label={`Unlock ${displayName}`} className={toolbarButtonClass} onClick={() => handleUnlockPartymember(characterId)}><LockedIcon className={`${toolbarIconClass} stroke-7`} /></button> : 
+                                    <button type="button" aria-label={`Lock ${displayName}`} className={toolbarButtonClass} onClick={() => handleLockPartymember(characterId)}><UnlockedSideIcon className={`${toolbarIconClass} stroke-7`} /></button>}
                                 </div>
                                 <div className="mt-3 text-text-light text-center">
                                     <p className="font-bold text-2xl mb-2">{displayName}</p>
                                     <p className="text-text-light-secondary">{raceName}</p>
                                     <p className="text-text-light-secondary italic">{backgroundName}</p>
                                 </div>
-                                <img src={useIcon} className={charSubclassIconClass}></img>
+                                <img src={useIcon} width={200} height={200} alt={hasRolled ? subclassName : ''} className={charSubclassIconClass}></img>
                                 <div className="mt-1 text-text-light text-center">
                                     <p className="text-2xl font-bold">{className}</p>
                                     <p>{subclassName}</p>
@@ -170,7 +154,9 @@ export const CharacterGenerator = ({}) => {
                 })}
 
             </div>
-            <button className={buttonPrimaryClass} onClick={() => handleGetCharacters(partyResult)}>Roll</button>
+            <div className={rollBarClass}>
+                <button className={buttonPrimaryClass} onClick={() => handleGetCharacters(partyResult)}>Roll</button>
+            </div>
         </div>
     )
 }

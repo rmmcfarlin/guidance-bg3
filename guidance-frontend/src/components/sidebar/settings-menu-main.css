@@ -5,7 +5,7 @@
 #settingsMenu {
     width: 50vw;
     height: 30rem;
-    position: absolute;
+    position: fixed;
     left: 50%;
     top: 50%; 
     transform: translate(-50%, -50%);

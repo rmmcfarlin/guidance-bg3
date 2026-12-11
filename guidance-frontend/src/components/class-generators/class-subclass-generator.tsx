@@ -6,6 +6,7 @@ import { type PartyMember } from "../../types/bg3-partymember"
 import { type ClassRollResult } from "../../context-providers/generator-provider"
 import { useClickOutside } from "../../hooks/use-click-outside"
 import { getDisplayName } from "../../global-functions/parse-display-name"
+import { getSubclassIcon, placeholderIcon } from "../../global-functions/get-subclass-icon"
 import "./class-generator.css"
 import D20svg from '../../assets/ui-icons/d20.svg?react'
 import LockedIcon from '../../assets/ui-icons/locked.svg?react'
@@ -46,7 +47,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                     if (match) {
                         return match
                     }
-                    console.log("Error: no match for unlocked member in party result")
+                    console.error("no match for unlocked member in party result")
                     return obj
                 } else {
                     return obj
@@ -56,7 +57,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
             if (combinedResult ) {
                 setPartyResult(combinedResult)
             } else {
-                console.log("Error: combined locked / unlocked result is undefined")
+                console.error("combined locked / unlocked result is undefined")
             }
         }
         setHasRolled(true)
@@ -113,12 +114,8 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
     }
 
     const getIcon = (subClass: string) => {
-        if (hasRolled) {
-            return `../../assets/subclass-icons/${subClass}.png`
-        } else {
-            return `../../assets/subclass-icons/swords-icon.svg`
-        }
-    } 
+        return hasRolled ? getSubclassIcon(subClass) : placeholderIcon
+    }
 
     const handleSetRerollDropdown = (member: PartyMember) => {
         if (member == showReroll) {
@@ -130,7 +127,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
 
     const handleRerollDropdownClass = (member: PartyMember) => {
         if (member == showReroll) {
-            return "flex flex-col items-center bg-background-generator-secondary p-2 rounded-xl absolute left-4 bottom-4 z-10 h-fit"
+            return "flex flex-col items-center bg-background-generator-secondary p-2 rounded-xl absolute right-full top-1/2 -translate-y-1/2 mr-1 lg:right-auto lg:top-auto lg:translate-y-0 lg:mr-0 lg:left-4 lg:bottom-4 z-10 h-fit"
         } else {
             return "hidden"
         }
@@ -151,18 +148,20 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
         return lockedMembers.includes(memberId)
     }
 
-    const partymemberOutputClass: string = "flex items-center w-full lg:h-[113px] p-2 border-b-1 border-b-text-primary justify-between lg:justify-evenly"
+    const partymemberOutputClass: string = "flex items-center gap-1.5 lg:gap-2 w-full h-[84px] lg:h-[113px] p-1 lg:p-2 border-b-1 border-b-text-primary justify-between lg:justify-evenly"
     const partyRollButtonClass: string = "bg-button-primary text-button-text w-50 mt-5 rounded-xl py-4 text-center text-xl font-bold hover:bg-button-hover"
-    const partymemberIconClass: string = "size-[50px] lg:size-[100px]"
+    const partymemberIconClass: string = "size-[40px] shrink-0 lg:size-[100px]"
 
     const buttonPrimaryClass: string = "bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover"
     const buttonSecondaryClass: string = `${hasRolled ? '' : 'hidden'} bg-button-secondary text-button-text-dark rounded-xl hover:bg-button-secondary-hover`
     const rerollIconClass: string = `w-[20px] stroke-text-primary stroke-20`
-    const unlockedIconClass: string = `size-[20px] stroke-text-primary stroke-15 ml-4`
-    const lockedIconClass: string = `size-[20px] stroke-text-primary stroke-10 ml-4 fill-text-primary`
+    const unlockedIconClass: string = `size-[20px] stroke-text-primary stroke-15 lg:ml-4`
+    const lockedIconClass: string = `size-[20px] stroke-text-primary stroke-10 lg:ml-4 fill-text-primary`
+    // 44px tap area on phones; on desktop the button shrinks to the icon so the layout is unchanged
+    const iconButtonClass: string = "size-11 lg:size-auto flex items-center justify-center"
 
     return (
-    <div className="flex bg-background-generator-primary w-[80%] p-2 lg:pt-10 lg:p-3 lg:px-10 justify-center items-center rounded-xl">
+    <div className="flex bg-background-generator-primary w-[95%] lg:w-[80%] p-2 lg:pt-10 lg:p-3 lg:px-10 justify-center items-center rounded-xl">
             <div className="flex flex-col items-center w-full" ref={ref}>
                     {partyResult.map(member => {
                         if (member.classId && member.subclassId) {
@@ -174,8 +173,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                         const memberSubclassId = member.subclassId
                         const memberSubclassName = memberSubclassId ? getDisplayName(memberSubclassId) : memberSubclassId
                         
-                        const iconPath = getIcon(memberSubclassId)
-                        const useIcon = new URL(`${iconPath}`, import.meta.url).href
+                        const useIcon = getIcon(memberSubclassId)
 
                         const rerollDropdownClass = handleRerollDropdownClass(member)
                         const locked = getLockIcon(memberId)
@@ -183,10 +181,10 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                         if (partyResult.length == 1) {
                             return (
                                 <div key={memberId} id="class-stats-panel" className="flex flex-col w-full items-center">
-                                    <img src={useIcon} className="w-[200px]"></img>
+                                    <img src={useIcon} width={200} height={200} alt={hasRolled ? memberSubclassName : ''} className="w-[200px]"></img>
                                     <div className="flex flex-col items-center">
                                         <span className="text-text-primary font-bold text-4xl">{hasRolled ? memberClassName : ' '}</span>
-                                        <span className="text-text-secondary text-3xl mt-2">{hasRolled ? memberSubclassName : ' '}</span>
+                                        <span className="text-text-secondary text-3xl mt-2 min-h-[2lh] text-center">{hasRolled ? memberSubclassName : ' '}</span>
                                     </div>
                                     <button onClick={() => handleRerollPartymemberSubclass(memberId, memberClassId)} className={`${buttonSecondaryClass} w-40 py-3 mt-3 border-[2px] border-button-primary`}>Reroll Subclass</button>
                                 </div>
@@ -194,28 +192,34 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                         }
                         return (
                             <div key={memberId} className={`partymember-class-output-wrapper ${partymemberOutputClass}`}>
-                                <p className="text-text-primary w-[10%] xl:w-[25%] font-bold text-center text-xs lg:text-xl">{displayName}</p>
-                                <div className="flex items-center justify-left w-[50%] lg:w-[50%] xl:w-[300px]">
-                                    <img src={useIcon} className={partymemberIconClass}></img>
-                                    <div className="ml-1 lg:ml-4">
-                                        <p className="font-semibold lext-s lg:text-2xl text-text-primary">{memberClassName}</p>
-                                        <p className="text-text-primary text-xs lg:text-xl">{memberSubclassName}</p>
+                                <p className="text-text-primary w-14 shrink-0 lg:w-[10%] xl:w-[25%] font-bold text-center text-xs lg:text-xl break-words">{displayName}</p>
+                                <div className="flex items-center justify-left flex-1 min-w-0 lg:flex-none lg:w-[50%] xl:w-[300px]">
+                                    <img src={useIcon} width={100} height={100} alt={hasRolled ? memberSubclassName : ''} className={partymemberIconClass}></img>
+                                    <div className="ml-2 lg:ml-4 min-w-0">
+                                        <p className="font-semibold text-sm lg:text-2xl text-text-primary truncate">{memberClassName}</p>
+                                        <p className="text-text-primary text-xs lg:text-xl line-clamp-2">{memberSubclassName}</p>
                                     </div>
                                 </div>
-                                <div className="relative w-[10%] justify-items-end">
+                                <div className="relative shrink-0 lg:w-[10%] justify-items-end">
                                     <div className="flex">
-                                        <D20svg className={rerollIconClass} onClick={() => handleSetRerollDropdown(member)} />
+                                        <button type="button" aria-label={`Reroll ${displayName}`} className={iconButtonClass} onClick={() => handleSetRerollDropdown(member)}>
+                                            <D20svg className={rerollIconClass} />
+                                        </button>
                                         {locked ? (
-                                            <LockedIcon className={lockedIconClass} onClick={() => handleUnlockPartymember(memberId)}/>
+                                            <button type="button" aria-label={`Unlock ${displayName}`} className={iconButtonClass} onClick={() => handleUnlockPartymember(memberId)}>
+                                                <LockedIcon className={lockedIconClass} />
+                                            </button>
                                         ) : (
-                                            <UnlockedSideIcon className={unlockedIconClass} onClick={() => handleLockPartymember(memberId)}/>
+                                            <button type="button" aria-label={`Lock ${displayName}`} className={iconButtonClass} onClick={() => handleLockPartymember(memberId)}>
+                                                <UnlockedSideIcon className={unlockedIconClass} />
+                                            </button>
                                         )
                                         }                                
                                     </div>
                                     <div className={rerollDropdownClass}>
                                         <p className="text-text-primary text-bold">Reroll</p>
-                                        <button onClick={() => handleRerollPartymember(memberId)} className={`${buttonPrimaryClass} w-10 xl:w-25 text-xs mb-2 font-normal`}>Class</button>
-                                        <button onClick={() => handleRerollPartymemberSubclass(memberId, memberClassId)} className={`${buttonSecondaryClass} w-10 xl:w-25 text-xs`}>Subclass</button>
+                                        <button onClick={() => handleRerollPartymember(memberId)} className={`${buttonPrimaryClass} w-20 min-h-11 lg:w-10 lg:min-h-0 xl:w-25 text-sm lg:text-xs mb-2 font-normal`}>Class</button>
+                                        <button onClick={() => handleRerollPartymemberSubclass(memberId, memberClassId)} className={`${buttonSecondaryClass} w-20 min-h-11 lg:w-10 lg:min-h-0 xl:w-25 text-sm lg:text-xs`}>Subclass</button>
                                     </div>
                                 </div>
                             </div>

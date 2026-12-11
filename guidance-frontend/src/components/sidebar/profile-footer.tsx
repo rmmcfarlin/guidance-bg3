@@ -40,7 +40,7 @@ export const ProfileFooter = ({sidebarExpanded, settingsProps}: ProfileFooterPro
 
     return(
         <div ref={ref} className={sidebarExpanded ? footerExpanded : footerCollapsed}>
-            <img src={ProfilePlaceholder} className="w-[30px] rounded-[100%] mr-4"></img>
+            <img src={ProfilePlaceholder} width={30} height={30} alt="" className="w-[30px] rounded-[100%] mr-4"></img>
             <span className="text-text-primary">Ryan McFarlin</span>
             <DotsIcon className="w-[17px] fill-text-primary ml-auto" onClick={() => handleProfileDropdown()} />
 
