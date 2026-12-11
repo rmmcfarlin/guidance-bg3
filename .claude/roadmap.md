@@ -78,6 +78,10 @@ _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes 
 - [x] Class tab rows: "Shadowheart" wrapped mid-word on an iPhone 14 Pro Max (430px). Below `xl` (1280px) the member's name now sits above the class inside the text block, so the text gets the row's full width; the separate name column only appears at `xl` and up. Same change fixes 1024–1279px, where names wrapped to fragments in the narrow card
 - [x] Class tab text sizes up: phones class 14→18px, subclass 12→14px; desktop name 20→24px, class 24→30px, subclass 20→24px. Rows 84→88px (phones) and 113→124px (desktop) to fit
 
+### Next up: reported after launch (2026-12-10)
+- [ ] **Subclass icons lag on rolls.** Each roll shows new subclasses, and their icons load only then, so they pop in noticeably late. The 58 icons are 2.8 MB of PNGs (up to 100 KB each, mostly 200–300px) but display at 40–200px. Likely fix: shrink and compress them (WebP or optimized PNG at 2× display size), then preload all of them after first paint so a roll never waits on the network. Converting may need a tool or a Vite plugin such as `vite-imagetools`: that's a new package, so ask first
+- [ ] **Settings is broken on phones.** It overflows the screen and can't be closed by tapping outside. Below 768px `settings-menu-main.css` makes it `100vw` × `100vh` plus `p-7` padding, so it's larger than the viewport and leaves nothing outside to tap. The only exit is the 30px X icon. Fix the sizing (`dvh`, padding inside the box), and either leave a tappable backdrop or make it a bottom sheet like the add-member menu (UI decision)
+
 ### Phase 4: Launch polish
 - [ ] Shareable party link: encode the party (members, class, subclass, race, background, stats, skills) in the URL hash, restore it on load, add a "Copy link" button
 - [ ] Remember the last party, locks and theme in `localStorage` (wrapped in try/catch, falling back to defaults)
