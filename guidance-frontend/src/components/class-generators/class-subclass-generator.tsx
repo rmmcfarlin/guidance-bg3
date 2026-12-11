@@ -127,7 +127,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
 
     const handleRerollDropdownClass = (member: PartyMember) => {
         if (member == showReroll) {
-            return "flex flex-col items-center bg-background-generator-secondary p-2 rounded-xl absolute left-4 bottom-4 z-10 h-fit"
+            return "flex flex-col items-center bg-background-generator-secondary p-2 rounded-xl absolute right-full top-1/2 -translate-y-1/2 mr-1 lg:right-auto lg:top-auto lg:translate-y-0 lg:mr-0 lg:left-4 lg:bottom-4 z-10 h-fit"
         } else {
             return "hidden"
         }
@@ -155,8 +155,10 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
     const buttonPrimaryClass: string = "bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover"
     const buttonSecondaryClass: string = `${hasRolled ? '' : 'hidden'} bg-button-secondary text-button-text-dark rounded-xl hover:bg-button-secondary-hover`
     const rerollIconClass: string = `w-[20px] stroke-text-primary stroke-20`
-    const unlockedIconClass: string = `size-[20px] stroke-text-primary stroke-15 ml-2 lg:ml-4`
-    const lockedIconClass: string = `size-[20px] stroke-text-primary stroke-10 ml-2 lg:ml-4 fill-text-primary`
+    const unlockedIconClass: string = `size-[20px] stroke-text-primary stroke-15 lg:ml-4`
+    const lockedIconClass: string = `size-[20px] stroke-text-primary stroke-10 lg:ml-4 fill-text-primary`
+    // 44px tap area on phones; on desktop the button shrinks to the icon so the layout is unchanged
+    const iconButtonClass: string = "size-11 lg:size-auto flex items-center justify-center"
 
     return (
     <div className="flex bg-background-generator-primary w-[95%] lg:w-[80%] p-2 lg:pt-10 lg:p-3 lg:px-10 justify-center items-center rounded-xl">
@@ -200,18 +202,24 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                                 </div>
                                 <div className="relative shrink-0 lg:w-[10%] justify-items-end">
                                     <div className="flex">
-                                        <D20svg className={rerollIconClass} onClick={() => handleSetRerollDropdown(member)} />
+                                        <button type="button" aria-label={`Reroll ${displayName}`} className={iconButtonClass} onClick={() => handleSetRerollDropdown(member)}>
+                                            <D20svg className={rerollIconClass} />
+                                        </button>
                                         {locked ? (
-                                            <LockedIcon className={lockedIconClass} onClick={() => handleUnlockPartymember(memberId)}/>
+                                            <button type="button" aria-label={`Unlock ${displayName}`} className={iconButtonClass} onClick={() => handleUnlockPartymember(memberId)}>
+                                                <LockedIcon className={lockedIconClass} />
+                                            </button>
                                         ) : (
-                                            <UnlockedSideIcon className={unlockedIconClass} onClick={() => handleLockPartymember(memberId)}/>
+                                            <button type="button" aria-label={`Lock ${displayName}`} className={iconButtonClass} onClick={() => handleLockPartymember(memberId)}>
+                                                <UnlockedSideIcon className={unlockedIconClass} />
+                                            </button>
                                         )
                                         }                                
                                     </div>
                                     <div className={rerollDropdownClass}>
                                         <p className="text-text-primary text-bold">Reroll</p>
-                                        <button onClick={() => handleRerollPartymember(memberId)} className={`${buttonPrimaryClass} w-10 xl:w-25 text-xs mb-2 font-normal`}>Class</button>
-                                        <button onClick={() => handleRerollPartymemberSubclass(memberId, memberClassId)} className={`${buttonSecondaryClass} w-10 xl:w-25 text-xs`}>Subclass</button>
+                                        <button onClick={() => handleRerollPartymember(memberId)} className={`${buttonPrimaryClass} w-20 min-h-11 lg:w-10 lg:min-h-0 xl:w-25 text-sm lg:text-xs mb-2 font-normal`}>Class</button>
+                                        <button onClick={() => handleRerollPartymemberSubclass(memberId, memberClassId)} className={`${buttonSecondaryClass} w-20 min-h-11 lg:w-10 lg:min-h-0 xl:w-25 text-sm lg:text-xs`}>Subclass</button>
                                     </div>
                                 </div>
                             </div>

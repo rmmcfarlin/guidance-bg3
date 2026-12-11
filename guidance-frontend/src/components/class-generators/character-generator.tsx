@@ -23,6 +23,8 @@ export const CharacterGenerator = () => {
 
     const charSubclassIconClass: string = "w-[200px]"
     const toolbarIconClass: string = "size-[25px]"
+    // 44px tap area; the negative margin keeps the card layout the same as the bare 25px icon
+    const toolbarButtonClass: string = "size-11 -m-[9.5px] flex items-center justify-center"
     const buttonPrimaryClass: string = "w-40 h-10 bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover mt-5"
   
     const statsContainerClass: string = "w-full flex justify-evenly gap-2 lg:gap-1 mt-8"
@@ -107,8 +109,8 @@ export const CharacterGenerator = () => {
                                   <div id="char-output-toolbar" className="w-[100%] flex items-center justify-between stroke-text-light">
                                     <D20svg className={`${toolbarIconClass} stroke-15`} />
                                     {locked ? 
-                                    <LockedIcon className={`${toolbarIconClass} stroke-7`} onClick={() => handleUnlockPartymember(characterId)} /> : 
-                                    <UnlockedSideIcon className={`${toolbarIconClass} stroke-7`} onClick={() => handleLockPartymember(characterId)} />}
+                                    <button type="button" aria-label={`Unlock ${displayName}`} className={toolbarButtonClass} onClick={() => handleUnlockPartymember(characterId)}><LockedIcon className={`${toolbarIconClass} stroke-7`} /></button> : 
+                                    <button type="button" aria-label={`Lock ${displayName}`} className={toolbarButtonClass} onClick={() => handleLockPartymember(characterId)}><UnlockedSideIcon className={`${toolbarIconClass} stroke-7`} /></button>}
                                 </div>
                                 <div className="mt-3 text-text-light text-center">
                                     <p className="font-bold text-2xl mb-2">{displayName}</p>
