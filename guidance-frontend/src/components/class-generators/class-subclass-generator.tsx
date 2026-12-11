@@ -179,7 +179,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                         if (partyResult.length == 1) {
                             return (
                                 <div key={memberId} id="class-stats-panel" className="flex flex-col w-full items-center">
-                                    <img src={useIcon} className="w-[200px]"></img>
+                                    <img src={useIcon} width={200} height={200} alt={hasRolled ? memberSubclassName : ''} className="w-[200px]"></img>
                                     <div className="flex flex-col items-center">
                                         <span className="text-text-primary font-bold text-4xl">{hasRolled ? memberClassName : ' '}</span>
                                         <span className="text-text-secondary text-3xl mt-2">{hasRolled ? memberSubclassName : ' '}</span>
@@ -192,7 +192,7 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                             <div key={memberId} className={`partymember-class-output-wrapper ${partymemberOutputClass}`}>
                                 <p className="text-text-primary w-[10%] xl:w-[25%] font-bold text-center text-xs lg:text-xl">{displayName}</p>
                                 <div className="flex items-center justify-left w-[50%] lg:w-[50%] xl:w-[300px]">
-                                    <img src={useIcon} className={partymemberIconClass}></img>
+                                    <img src={useIcon} width={100} height={100} alt={hasRolled ? memberSubclassName : ''} className={partymemberIconClass}></img>
                                     <div className="ml-1 lg:ml-4">
                                         <p className="font-semibold lext-s lg:text-2xl text-text-primary">{memberClassName}</p>
                                         <p className="text-text-primary text-xs lg:text-xl">{memberSubclassName}</p>

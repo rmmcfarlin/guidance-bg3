@@ -121,7 +121,7 @@ export const PartySelectorSidebar = ({ hasRolled }: PartySelectorSidebarProps) =
 
                 return (
                     <div className={portraitWrapper} key={memberId}>
-                        <img src={portraitMap[portraitId]} className={characterPortraitIcon} onClick={() => setClickedPartymember(memberId)}></img>
+                        <img src={portraitMap[portraitId]} width={150} height={200} alt={member.displayName} className={characterPortraitIcon} onClick={() => setClickedPartymember(memberId)}></img>
                         <button id={`${member} delete button`} className={getRemoveButtonClass(memberId)} onClick={() => handleRemoveMember(memberId)}>X</button>
                     </div>
                 )

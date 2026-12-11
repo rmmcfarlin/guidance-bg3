@@ -115,7 +115,7 @@ export const CharacterGenerator = () => {
                                     <p className="text-text-light-secondary">{raceName}</p>
                                     <p className="text-text-light-secondary italic">{backgroundName}</p>
                                 </div>
-                                <img src={useIcon} className={charSubclassIconClass}></img>
+                                <img src={useIcon} width={200} height={200} alt={hasRolled ? subclassName : ''} className={charSubclassIconClass}></img>
                                 <div className="mt-1 text-text-light text-center">
                                     <p className="text-2xl font-bold">{className}</p>
                                     <p>{subclassName}</p>
