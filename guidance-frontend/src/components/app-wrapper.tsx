@@ -44,13 +44,13 @@ export const AppWrapper = () => {
     }
 
     return (
-        <div id="appWrapper" className="bg-background-main h-[100vh] w-[100vw] flex justify-center relative m-0">
-            
+        <div id="appWrapper" className="bg-background-main min-h-dvh w-full flex justify-center relative m-0">
+
             <Sidebar
                     settingsProps={settingsProps}
                     themeProps={themeProps}
                 />
-            <div className="flex flex-col w-full min-h-[100vh] items-center overflow-scroll">
+            <div className="flex flex-col w-full min-w-0 items-center">
                 <Header />
                 <AppMain
                     themeProps={themeProps}
