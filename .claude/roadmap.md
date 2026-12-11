@@ -66,7 +66,7 @@ _Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 
 
 ### Phase 3: Mobile layout (below `lg`; desktop unchanged)
 - [x] Party portraits as a horizontal row under the tabs (scrolls sideways for large parties), content full width
-- [ ] Character cards stacked full width, with normal page scroll. Fix stat label spacing ("STRDEXCON…" currently runs together)
+- [x] Character cards stacked full width, with normal page scroll. Fix stat label spacing ("STRDEXCON…" currently runs together)
 - [ ] Add-member menu as a bottom sheet: grid of portrait buttons, tap outside to close
 - [ ] Class tab: d20, lock and reroll-menu tap targets at least 44px (currently 20px)
 - [ ] **(You)** Test on your real phones via the Vercel preview URL

@@ -16,7 +16,7 @@ export const CharacterGenerator = () => {
     const { partyResult, setPartyResult, lockedMembers, setLockedMembers, getUnlockedMembers, hasRolled, setHasRolled} = useGeneratorContext()
 
     // tailwind classes
-    const charOutputWrapperClass: string = "min-w-[67vw] md:min-w-[225px] min-h-175 flex items-center justify-center p-4 mr-6 last:mr-0"
+    const charOutputWrapperClass: string = "w-full max-w-md lg:max-w-none lg:w-auto lg:min-w-[225px] lg:min-h-175 flex items-center justify-center p-4 lg:mr-6 lg:last:mr-0"
     const charOutputWrapperBg: string = "bg-radial from-background-char-sheet-primary to-background-char-sheet-secondary"
     const charOutputInner: string = "size-[100%] flex flex-col items-center border-1 border-accent-border p-5"
     const charOutputInnerBg: string = "bg-radial from-background-char-sheet-primary to-background-char-sheet-secondary"
@@ -25,8 +25,8 @@ export const CharacterGenerator = () => {
     const toolbarIconClass: string = "size-[25px]"
     const buttonPrimaryClass: string = "w-40 h-10 bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover mt-5"
   
-    const statsContainerClass: string = "max-w-[100%] min-w-[75%] flex justify-evenly mt-8"
-    const statsHeaderClass: string = "text-text-dark-secondary text-l"
+    const statsContainerClass: string = "w-full flex justify-evenly gap-2 lg:gap-1 mt-8"
+    const statsHeaderClass: string = "text-text-dark-secondary lg:text-sm text-center"
     const statsNumberClass: string = "text-text-light text-center"
 
     const proficiencyWrapperClass: string = "flex flex-col items-center mt-8"
@@ -84,8 +84,8 @@ export const CharacterGenerator = () => {
     const placeholderWeaponSkills = ["Simple Weapons", "Hand Crossbows", "Light Armor", "Daggers", "Rapiers"]
     
     if (partyResult) return(
-        <div className="flex flex-col items-center">
-            <div id="character-output-container" className="flex overflow-x-scroll max-w-[73vw]">
+        <div className="flex flex-col items-center w-full">
+            <div id="character-output-container" className="flex flex-col items-center gap-6 w-full px-4 lg:flex-row lg:items-stretch lg:gap-0 lg:px-0 lg:w-auto lg:overflow-x-auto lg:max-w-[73vw]">
                 {partyResult.map(member => {
                     if (member.classId && member.subclassId && member.raceId && member.backgroundId) {
 
