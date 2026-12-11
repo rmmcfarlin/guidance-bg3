@@ -80,7 +80,7 @@ _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes 
 
 ### Next up: reported after launch (2026-12-10)
 - [ ] **Subclass icons lag on rolls.** Each roll shows new subclasses, and their icons load only then, so they pop in noticeably late. The 58 icons are 2.8 MB of PNGs (up to 100 KB each, mostly 200–300px) but display at 40–200px. Likely fix: shrink and compress them (WebP or optimized PNG at 2× display size), then preload all of them after first paint so a roll never waits on the network. Converting may need a tool or a Vite plugin such as `vite-imagetools`: that's a new package, so ask first
-- [ ] **Settings is broken on phones.** It overflows the screen and can't be closed by tapping outside. Below 768px `settings-menu-main.css` makes it `100vw` × `100vh` plus `p-7` padding, so it's larger than the viewport and leaves nothing outside to tap. The only exit is the 30px X icon. Fix the sizing (`dvh`, padding inside the box), and either leave a tappable backdrop or make it a bottom sheet like the add-member menu (UI decision)
+- [x] **Settings is broken on phones.** Below `lg` it's now a bottom sheet like the add-member menu: max 85dvh with its own scroll, min 30rem so the accent dropdown fits, a dimmed backdrop that closes it on tap, a drag-handle bar, and a 44px close button. Desktop (`lg`+) is unchanged: centered 50vw × 30rem modal. `settings-menu-main.css` is gone (its rules moved into Tailwind classes), which also fixes the duplicated Tailwind output: production CSS 52.85 → 31.42 kB
 
 ### Phase 4: Launch polish
 - [ ] Shareable party link: encode the party (members, class, subclass, race, background, stats, skills) in the URL hash, restore it on load, add a "Copy link" button
@@ -108,8 +108,9 @@ _Bugs, cleanups and ideas spotted while working on other items. Triage at check-
 - The theme dropdowns in Settings stay open after picking an option.
 - The remove button in `party-selector-sidebar.tsx` has `id={`${member} delete button`}`. `member` is an object, so every button gets the same id: `"[object Object] delete button"`. Harmless today (nothing looks it up), but duplicate ids are invalid HTML. Use `memberId`.
 - `getRandom` exists in 3 places (`global-functions/get-random.ts`, which nothing uses; `party-generator-engine.tsx`; and `randItem` in `generator-engine.tsx`). Merge them when the engines are merged in Phase 2.
-- `settings-menu-main.css` does `@import '../../App.css'`, which runs all of Tailwind a second time. The production CSS has every layer twice (~2× the CSS size). It isn't needed, since `App.css` is already loaded globally; use `@reference` if `@apply` is ever needed there.
+- ~~`settings-menu-main.css` does `@import '../../App.css'`, duplicating Tailwind in the production CSS.~~ Fixed by the Settings bottom-sheet item (file deleted)
 - The `@theme` block in `App.css` defines each color as a reference to itself (`--color-text-primary: var(--color-text-primary)`). It works because the `[data-main-theme]` selectors override them, but it's circular. Worth restructuring when themes are next touched.
+- **Desktop Settings modal has no backdrop,** so the Roll card behind it (same background color) peeks out past the modal's edge and reads as part of it. Present before the bottom-sheet change. A dimmed backdrop at `lg` too would fix it (UI decision)
 - `src/assets/subclass-icons/gale-avatar.png` isn't used anywhere but still ships in the build (~1 file). Delete it or move it out of `subclass-icons/`.
 
 ---
