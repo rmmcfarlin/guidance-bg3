@@ -55,11 +55,11 @@ export const ClassGeneratorMain = () => {
                         setValue={handleSelectTab}
                     />
                 </div>
-                <div className="flex">
+                <div className="flex items-start">
                     <PartySelectorSidebar
                         hasRolled={hasRolled}
                     />
-                    <div id="generator-content-main" className="flex justify-center h-full w-[90vw] lg:w-full rounded-xl drop-shadow-xl my-auto">
+                    <div id="generator-content-main" className="flex justify-center w-[90vw] lg:w-full rounded-xl drop-shadow-xl">
                         {renderContent()}
                     </div>
                 </div>
