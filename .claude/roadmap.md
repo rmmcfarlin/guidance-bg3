@@ -51,7 +51,7 @@ _Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 
 - [x] Give every portrait and subclass icon explicit `width`/`height` (or `aspect-ratio`), so layout doesn't reflow when images load
 - [x] Class tab rows: fixed height, subclass names clamped to 2 lines with room reserved for the icons (fixes "Swarmkeeper" running under the d20 and lock)
 - [x] The Roll/results card no longer stretches to the sidebar's height (adding a member shouldn't move the Roll button)
-- [ ] Fonts: load only Karla, in the weights actually used, instead of 13 families, with a metric-matched fallback to limit reflow when it swaps in
+- [x] Fonts: load only Karla, in the weights actually used, instead of 13 families, with a metric-matched fallback to limit reflow when it swaps in
 - [ ] Re-measure with the same steps: load CLS stays under 0.1, interaction shift total well below the 0.68 baseline
 
 ### Phase 2: Finish the core randomizer

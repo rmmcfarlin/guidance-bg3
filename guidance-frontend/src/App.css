@@ -260,14 +260,37 @@
 
 
 .karla {
-  font-family: "Karla", sans-serif;
+  font-family: "Karla", "Karla Fallback", sans-serif;
   font-optical-sizing: auto;
   font-weight: 500;
   font-style: normal;
 }
 
+/* Arial adjusted to Karla's measured width and line metrics, so text keeps
+   its size and wrapping while Karla loads. Measured in Chrome at 100px:
+   Karla regular is 100.1% of Arial's width, Karla bold 98.7% of Arial Bold;
+   ascent 0.92em, descent 0.25em, no line gap. */
+@font-face {
+  font-family: "Karla Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  font-weight: 100 500;
+  size-adjust: 100.1%;
+  ascent-override: 91.91%;
+  descent-override: 24.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Karla Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 98.7%;
+  ascent-override: 93.21%;
+  descent-override: 25.33%;
+  line-gap-override: 0%;
+}
+
 * {
-  font-family: "Karla";
+  font-family: "Karla", "Karla Fallback", sans-serif;
 }
 
 body {
