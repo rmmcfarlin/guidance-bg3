@@ -78,6 +78,10 @@ _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes 
 - [x] Class tab rows: "Shadowheart" wrapped mid-word on an iPhone 14 Pro Max (430px). Below `xl` (1280px) the member's name now sits above the class inside the text block, so the text gets the row's full width; the separate name column only appears at `xl` and up. Same change fixes 1024–1279px, where names wrapped to fragments in the narrow card
 - [x] Class tab text sizes up: phones class 14→18px, subclass 12→14px; desktop name 20→24px, class 24→30px, subclass 20→24px. Rows 84→88px (phones) and 113→124px (desktop) to fit
 
+### Next up: reported after launch (2026-12-10)
+- [x] **Subclass icons lag on rolls.** All icons now preload after the page's `load` event, when the browser is idle (`preloadSubclassIcons()` in `get-subclass-icon.ts`, called from `main.tsx`), so a roll finds them cached. The 58 PNGs were converted once to WebP with `cwebp` (installed with `brew install webp`: `-q 85 -alpha_q 100 -m 6 -sharp_yuv`) and the originals deleted; total 2.74 → 0.89 MB. Not resized: the largest source is 300px and the largest display is 200px, and a 2× screen would need 400px. To add an icon later, run `cwebp` with the same flags
+- [x] **Settings is broken on phones.** Below `lg` it's now a bottom sheet like the add-member menu: max 85dvh with its own scroll, min 30rem so the accent dropdown fits, a dimmed backdrop that closes it on tap, a drag-handle bar, and a 44px close button. Desktop (`lg`+) is unchanged: centered 50vw × 30rem modal. `settings-menu-main.css` is gone (its rules moved into Tailwind classes), which also fixes the duplicated Tailwind output: production CSS 52.85 → 31.42 kB
+
 ### Phase 4: Launch polish
 - [ ] Shareable party link: encode the party (members, class, subclass, race, background, stats, skills) in the URL hash, restore it on load, add a "Copy link" button
 - [ ] Remember the last party, locks and theme in `localStorage` (wrapped in try/catch, falling back to defaults)
@@ -104,9 +108,11 @@ _Bugs, cleanups and ideas spotted while working on other items. Triage at check-
 - The theme dropdowns in Settings stay open after picking an option.
 - The remove button in `party-selector-sidebar.tsx` has `id={`${member} delete button`}`. `member` is an object, so every button gets the same id: `"[object Object] delete button"`. Harmless today (nothing looks it up), but duplicate ids are invalid HTML. Use `memberId`.
 - `getRandom` exists in 3 places (`global-functions/get-random.ts`, which nothing uses; `party-generator-engine.tsx`; and `randItem` in `generator-engine.tsx`). Merge them when the engines are merged in Phase 2.
-- `settings-menu-main.css` does `@import '../../App.css'`, which runs all of Tailwind a second time. The production CSS has every layer twice (~2× the CSS size). It isn't needed, since `App.css` is already loaded globally; use `@reference` if `@apply` is ever needed there.
+- ~~`settings-menu-main.css` does `@import '../../App.css'`, duplicating Tailwind in the production CSS.~~ Fixed by the Settings bottom-sheet item (file deleted)
 - The `@theme` block in `App.css` defines each color as a reference to itself (`--color-text-primary: var(--color-text-primary)`). It works because the `[data-main-theme]` selectors override them, but it's circular. Worth restructuring when themes are next touched.
-- `src/assets/subclass-icons/gale-avatar.png` isn't used anywhere but still ships in the build (~1 file). Delete it or move it out of `subclass-icons/`.
+- **Desktop Settings modal has no backdrop,** so the Roll card behind it (same background color) peeks out past the modal's edge and reads as part of it. Present before the bottom-sheet change. A dimmed backdrop at `lg` too would fix it (UI decision)
+- `src/assets/subclass-icons/gale-avatar.png` isn't used anywhere. It no longer ships (the icon glob now matches only `.webp`/`.svg`), but the file is still in the folder. Delete it or move it out of `subclass-icons/`
+- **Portraits could be WebP too:** 12 PNGs at 32–57 KB each (576 KB total), loaded as party members appear. Same `cwebp` conversion would likely cut that by about two-thirds
 
 ---
 
