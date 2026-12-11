@@ -49,7 +49,7 @@
 _Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 (fine). Interaction shifts total 0.68 across add 3 members, Class roll and Character roll; Google's score excludes these because they happen within 500ms of a tap, but they're visible jank._
 - [x] App shell: replace `h-[100vh]` plus the nested `overflow-scroll` container with normal page scrolling (`min-h-dvh`), so iOS browser bars don't clip content and scrolling isn't nested
 - [x] Give every portrait and subclass icon explicit `width`/`height` (or `aspect-ratio`), so layout doesn't reflow when images load
-- [ ] Class tab rows: fixed height, subclass names clamped to 2 lines with room reserved for the icons (fixes "Swarmkeeper" running under the d20 and lock)
+- [x] Class tab rows: fixed height, subclass names clamped to 2 lines with room reserved for the icons (fixes "Swarmkeeper" running under the d20 and lock)
 - [ ] The Roll/results card no longer stretches to the sidebar's height (adding a member shouldn't move the Roll button)
 - [ ] Fonts: load only Karla, in the weights actually used, instead of 13 families, with a metric-matched fallback to limit reflow when it swaps in
 - [ ] Re-measure with the same steps: load CLS stays under 0.1, interaction shift total well below the 0.68 baseline
