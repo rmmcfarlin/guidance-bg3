@@ -70,6 +70,7 @@ _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes 
 - [x] Character cards stacked full width, with normal page scroll. Fix stat label spacing ("STRDEXCON…" currently runs together)
 - [x] Add-member menu as a bottom sheet: grid of portrait buttons, tap outside to close
 - [x] Class tab: d20, lock and reroll-menu tap targets at least 44px (currently 20px)
+- [x] Character tab: sticky Roll bar at the bottom of the screen, so rerolling doesn't mean scrolling past every card (decided 2026-12-10)
 - [ ] **(You)** Test on your real phones via the Vercel preview URL
 
 ### Phase 4: Launch polish
@@ -90,7 +91,6 @@ _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes 
 ## Found along the way
 _Bugs, cleanups and ideas spotted while working on other items. Triage at check-ins._
 
-- **Character tab on phones: the Roll button sits below all the cards.** With 4 members the page is ~3100px tall, so rerolling means scrolling to the bottom. Options: a sticky Roll button, or Roll above the cards (UI decision)
 - **The fixed hamburger overlaps content on phones when scrolled** (portrait row, card tops). Could get a solid background or hide on scroll-down
 - `TagsContainer` renders its tags without a `key` (React warns in dev). Phase 2 replaces these placeholder lists anyway
 - **Guard against case-only renames recurring:** either set `git config core.ignorecase false` in this repo, so git notices case-only renames on macOS, or add a CI step (in the GitHub Action) that runs `npm run build` on Linux for every push. CI is the more reliable guard, since it fails exactly like Vercel does.

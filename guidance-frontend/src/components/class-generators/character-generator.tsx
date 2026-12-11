@@ -25,7 +25,10 @@ export const CharacterGenerator = () => {
     const toolbarIconClass: string = "size-[25px]"
     // 44px tap area; the negative margin keeps the card layout the same as the bare 25px icon
     const toolbarButtonClass: string = "size-11 -m-[9.5px] flex items-center justify-center"
-    const buttonPrimaryClass: string = "w-40 h-10 bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover mt-5"
+    const buttonPrimaryClass: string = "w-40 h-11 lg:h-10 bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover"
+    // Phones: the Roll bar sticks to the bottom of the screen while the stacked cards scroll past.
+    // Desktop: an ordinary button under the row of cards.
+    const rollBarClass: string = "sticky bottom-0 z-10 w-full flex justify-center mt-5 py-3 bg-background-main/90 backdrop-blur-sm lg:static lg:py-0 lg:bg-transparent lg:backdrop-blur-none"
   
     const statsContainerClass: string = "w-full flex justify-evenly gap-2 lg:gap-1 mt-8"
     const statsHeaderClass: string = "text-text-dark-secondary lg:text-sm text-center"
@@ -151,7 +154,9 @@ export const CharacterGenerator = () => {
                 })}
 
             </div>
-            <button className={buttonPrimaryClass} onClick={() => handleGetCharacters(partyResult)}>Roll</button>
+            <div className={rollBarClass}>
+                <button className={buttonPrimaryClass} onClick={() => handleGetCharacters(partyResult)}>Roll</button>
+            </div>
         </div>
     )
 }
