@@ -148,9 +148,9 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
         return lockedMembers.includes(memberId)
     }
 
-    const partymemberOutputClass: string = "flex items-center gap-1.5 lg:gap-2 w-full h-[84px] lg:h-[113px] p-1 lg:p-2 border-b-1 border-b-text-primary justify-between lg:justify-evenly"
+    const partymemberOutputClass: string = "flex items-center gap-1.5 xl:gap-2 w-full h-[88px] xl:h-[124px] p-1 xl:p-2 border-b-1 border-b-text-primary justify-between xl:justify-evenly"
     const partyRollButtonClass: string = "bg-button-primary text-button-text w-50 mt-5 rounded-xl py-4 text-center text-xl font-bold hover:bg-button-hover"
-    const partymemberIconClass: string = "size-[40px] shrink-0 lg:size-[100px]"
+    const partymemberIconClass: string = "size-[40px] shrink-0 xl:size-[100px]"
 
     const buttonPrimaryClass: string = "bg-button-primary text-button-text rounded-xl text-center text-xl font-bold hover:bg-button-hover"
     const buttonSecondaryClass: string = `${hasRolled ? '' : 'hidden'} bg-button-secondary text-button-text-dark rounded-xl hover:bg-button-secondary-hover`
@@ -192,15 +192,17 @@ export const ClassSubclassGenerator = ({ hasRolled, setHasRolled }: ClassSubclas
                         }
                         return (
                             <div key={memberId} className={`partymember-class-output-wrapper ${partymemberOutputClass}`}>
-                                <p className="text-text-primary w-14 shrink-0 lg:w-[10%] xl:w-[25%] font-bold text-center text-xs lg:text-xl break-words">{displayName}</p>
-                                <div className="flex items-center justify-left flex-1 min-w-0 lg:flex-none lg:w-[50%] xl:w-[300px]">
+                                <p className="hidden xl:block text-text-primary shrink-0 xl:w-[25%] font-bold text-center xl:text-2xl">{displayName}</p>
+                                <div className="flex items-center justify-left flex-1 min-w-0 xl:flex-none xl:w-[340px]">
                                     <img src={useIcon} width={100} height={100} alt={hasRolled ? memberSubclassName : ''} className={partymemberIconClass}></img>
-                                    <div className="ml-2 lg:ml-4 min-w-0">
-                                        <p className="font-semibold text-sm lg:text-2xl text-text-primary truncate">{memberClassName}</p>
-                                        <p className="text-text-primary text-xs lg:text-xl line-clamp-2">{memberSubclassName}</p>
+                                    <div className="ml-2 xl:ml-4 min-w-0">
+                                        {/* Below xl (phones, tablets, small laptops): the member's name sits above the class, so the text gets the full row width */}
+                                        <p className="xl:hidden text-text-secondary text-sm font-bold truncate">{displayName}</p>
+                                        <p className="font-semibold text-lg leading-tight xl:text-3xl text-text-primary truncate">{memberClassName}</p>
+                                        <p className="text-text-primary text-sm xl:text-2xl leading-tight line-clamp-2">{memberSubclassName}</p>
                                     </div>
                                 </div>
-                                <div className="relative shrink-0 lg:w-[10%] justify-items-end">
+                                <div className="relative shrink-0 xl:w-[10%] justify-items-end">
                                     <div className="flex">
                                         <button type="button" aria-label={`Reroll ${displayName}`} className={iconButtonClass} onClick={() => handleSetRerollDropdown(member)}>
                                             <D20svg className={rerollIconClass} />

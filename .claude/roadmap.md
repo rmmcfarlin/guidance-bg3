@@ -73,6 +73,11 @@ _Done ahead of Phase 2 at the user's request (2026-12-10). When Phase 2 changes 
 - [x] Character tab: sticky Roll bar at the bottom of the screen, so rerolling doesn't mean scrolling past every card (decided 2026-12-10)
 - [ ] **(You)** Test on your real phones via the Vercel preview URL
 
+### Post-launch hotfixes (2026-12-10)
+- [x] Hide unfinished features (see the Phase 2 "hide" item)
+- [x] Class tab rows: "Shadowheart" wrapped mid-word on an iPhone 14 Pro Max (430px). Below `xl` (1280px) the member's name now sits above the class inside the text block, so the text gets the row's full width; the separate name column only appears at `xl` and up. Same change fixes 1024–1279px, where names wrapped to fragments in the narrow card
+- [x] Class tab text sizes up: phones class 14→18px, subclass 12→14px; desktop name 20→24px, class 24→30px, subclass 20→24px. Rows 84→88px (phones) and 113→124px (desktop) to fit
+
 ### Phase 4: Launch polish
 - [ ] Shareable party link: encode the party (members, class, subclass, race, background, stats, skills) in the URL hash, restore it on load, add a "Copy link" button
 - [ ] Remember the last party, locks and theme in `localStorage` (wrapped in try/catch, falling back to defaults)
