@@ -33,6 +33,7 @@
 - [x] **Character tab:** keep the current behavior. Rolling rerolls class, subclass, race and background for unlocked members.
 - [x] **Host:** Vercel, with a **custom domain** at launch.
 - [x] **v1 extras:** shareable party link, remember last party, no-duplicate-classes toggle.
+- [x] **Mobile (decided 2026-12-10):** CLS fixes now (Phase 1.5); mobile layout redesign after Phase 2 (Phase 3). On phones: party portraits in a horizontal row under the tabs, Character cards stacked full width, add-member menu as a bottom sheet. Desktop layout unchanged.
 
 ### Phase 1: Make it deployable (blockers)
 - [x] Remove the dead code causing the 9 `tsc` errors; `npm run build` passes
@@ -44,6 +45,15 @@
 - [x] Add `.claude/settings.local.json` to `.gitignore` (and stop tracking the root `.DS_Store`, which was committed before it was ignored)
 - [x] Verify the production build in a browser: roll, reroll, lock, add and remove members (clean rebuild, 1440px: party roll, lock held through 3 rerolls, single class and subclass reroll, Character roll, 200-roll Durge/Haunted One check, remove member, light theme, no console output)
 
+### Phase 1.5: Layout stability (CLS)
+_Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 (fine). Interaction shifts total 0.68 across add 3 members, Class roll and Character roll; Google's score excludes these because they happen within 500ms of a tap, but they're visible jank._
+- [ ] App shell: replace `h-[100vh]` plus the nested `overflow-scroll` container with normal page scrolling (`min-h-dvh`), so iOS browser bars don't clip content and scrolling isn't nested
+- [ ] Give every portrait and subclass icon explicit `width`/`height` (or `aspect-ratio`), so layout doesn't reflow when images load
+- [ ] Class tab rows: fixed height, subclass names clamped to 2 lines with room reserved for the icons (fixes "Swarmkeeper" running under the d20 and lock)
+- [ ] The Roll/results card no longer stretches to the sidebar's height (adding a member shouldn't move the Roll button)
+- [ ] Fonts: load only Karla, in the weights actually used, instead of 13 families, with a metric-matched fallback to limit reflow when it swaps in
+- [ ] Re-measure with the same steps: load CLS stays under 0.1, interaction shift total well below the 0.68 baseline
+
 ### Phase 2: Finish the core randomizer
 - [ ] Merge into one engine module and delete `party-generator-engine.tsx` and the unused `new_*` functions
 - [ ] Add Vitest with unit tests for the engine: Durge/Haunted One, Origins keep fixed race and background, locks respected
@@ -54,15 +64,21 @@
 - [ ] Add a no-duplicate-classes toggle in Settings, applied to party rolls and single rerolls, plus tests
 - [ ] Hide the Build tab, the Archives and Camp sidebar items, and the Profile tab
 
-### Phase 3: Launch polish
+### Phase 3: Mobile layout (below `lg`; desktop unchanged)
+- [ ] Party portraits as a horizontal row under the tabs (scrolls sideways for large parties), content full width
+- [ ] Character cards stacked full width, with normal page scroll. Fix stat label spacing ("STRDEXCON…" currently runs together)
+- [ ] Add-member menu as a bottom sheet: grid of portrait buttons, tap outside to close
+- [ ] Class tab: d20, lock and reroll-menu tap targets at least 44px (currently 20px)
+- [ ] **(You)** Test on your real phones via the Vercel preview URL
+
+### Phase 4: Launch polish
 - [ ] Shareable party link: encode the party (members, class, subclass, race, background, stats, skills) in the URL hash, restore it on load, add a "Copy link" button
 - [ ] Remember the last party, locks and theme in `localStorage` (wrapped in try/catch, falling back to defaults)
-- [ ] Check mobile layout (cards currently scroll sideways at `max-w-[73vw]`)
 - [ ] Page title, favicon (currently `vite.svg`), meta description, Open Graph image
 - [ ] "Unofficial fan project, not affiliated with Larian Studios" footer
 - [ ] Update `README.md`
 
-### Phase 4: Deploy (Vercel)
+### Phase 5: Deploy (Vercel)
 - [x] **(You)** Sign in to Vercel with GitHub and import `rmmcfarlin/guidance-bg3`: root directory `guidance-frontend`, framework Vite, build `npm run build`, output `dist`
 - [ ] Preview deploy from `claude-frontend`; test on desktop and phone
 - [x] **(You)** Buy the custom domain: **guidancebg3.com** (serve on `www.guidancebg3.com`, with the bare domain redirecting to `www`)
