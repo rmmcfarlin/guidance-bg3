@@ -5,35 +5,7 @@ import { type PartyMember } from '../../types/bg3-partymember'
 import { type CompanionName, companionNames } from '../../context-providers/generator-provider'
 import { useClickOutside } from '../../hooks/use-click-outside'
 import { useGeneratorContext } from '../../context-providers/generator-provider'
-
-import astarion from '../../assets/character-portraits/portrait-Astarion.png'
-import wyll from '../../assets/character-portraits/portrait-Wyll.png'
-import karlach from '../../assets/character-portraits/portrait-Karlach.png'
-import shadowheart from '../../assets/character-portraits/portrait-Shadowheart.png'
-import halsin from '../../assets/character-portraits/portrait-Halsin.png'
-import minsc from '../../assets/character-portraits/portrait-Minsc.png'
-import tav from '../../assets/character-portraits/portrait-Tav.png'
-import minthara from '../../assets/character-portraits/portrait-Minthara.png'
-import jaheira from '../../assets/character-portraits/portrait-Jaheira.png'
-import laezel from "../../assets/character-portraits/portrait-Laezel.png"
-import gale from '../../assets/character-portraits/portrait-Gale.png'
-import durge from '../../assets/character-portraits/portrait-Durge.png'
-
-
-const portraitMap: Record<string, string> = {
-    astarion,
-    wyll,
-    karlach,
-    shadowheart,
-    halsin,
-    minsc,
-    minthara,
-    jaheira,
-    laezel,
-    gale,
-    durge,
-    tav
-}
+import { getPortrait } from '../../global-functions/get-portrait'
 
 interface PartySelectorSidebarProps {
     hasRolled: boolean
@@ -61,7 +33,7 @@ export const PartySelectorSidebar = ({ hasRolled }: PartySelectorSidebarProps) =
     const { partyResult, setPartyResult, tavCounter, setTavCounter, tavIdArr, setTavIdArr } = useGeneratorContext()
     
 
-    const portraitWrapper: string = "w-[50px] lg:w-[75px] p-0.5 bg-accent-border flex flex-col items-center mb-5"
+    const portraitWrapper: string = "w-[50px] shrink-0 lg:w-[75px] p-0.5 bg-accent-border flex flex-col items-center lg:mb-5"
     const characterPortraitIcon: string = "w-full border-[1px] border-black"
     const removePartymemberButtonClass: string = 'size-full bg-[#8E2A1F] hover:bg-[#B33A2C] text-[#F1E9DA] left-1 p-1 z-10'
     const partyMenuClass: string = `${showPartyDropdown ? '' : 'hidden'} bg-bg-menu-dropdown rounded-xl p-2 max-h-[20rem] overflow-scroll w-40 absolute left-25 z-10`
@@ -114,19 +86,17 @@ export const PartySelectorSidebar = ({ hasRolled }: PartySelectorSidebarProps) =
     if (partyResult) {
 
     return(
-        <div ref={ref} id="party-selector-sidebar" className="flex flex-col w-[8%] ml-5 lg:ml-0 lg:pt-10 lg:absolute lg:left-10 items-center">
+        <div ref={ref} id="party-selector-sidebar" className="flex flex-row items-start gap-3 w-full overflow-x-auto px-4 pb-1 mb-4 lg:flex-col lg:items-center lg:gap-0 lg:w-[8%] lg:overflow-visible lg:px-0 lg:pb-0 lg:mb-0 lg:pt-10 lg:absolute lg:left-10">
             {partyResult.map(member => {
                 const memberId = member.characterId
-                const portraitId = memberId.split('-')[0] == 'tav' ? 'tav' : memberId
-
                 return (
                     <div className={portraitWrapper} key={memberId}>
-                        <img src={portraitMap[portraitId]} width={150} height={200} alt={member.displayName} className={characterPortraitIcon} onClick={() => setClickedPartymember(memberId)}></img>
+                        <img src={getPortrait(memberId)} width={150} height={200} alt={member.displayName} className={characterPortraitIcon} onClick={() => setClickedPartymember(memberId)}></img>
                         <button id={`${member} delete button`} className={getRemoveButtonClass(memberId)} onClick={() => handleRemoveMember(memberId)}>X</button>
                     </div>
                 )
             })}
-            <div onClick={() => handleShowPartyMenu()} className="w-[50px] h-[66.67px] lg:w-[75px] lg:h-[100px] bg-background-generator-primary flex flex-col items-center justify-center">
+            <div onClick={() => handleShowPartyMenu()} className="w-[50px] h-[66.67px] shrink-0 lg:w-[75px] lg:h-[100px] bg-background-generator-primary flex flex-col items-center justify-center">
                 <PlusCurved className="size-[25px] fill-text-primary" />
             </div>
             <PartySelectorMenu 

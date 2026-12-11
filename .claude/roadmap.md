@@ -65,7 +65,7 @@ _Baseline, measured 2026-12-10 at 375px on the production build: load CLS 0.009 
 - [ ] Hide the Build tab, the Archives and Camp sidebar items, and the Profile tab
 
 ### Phase 3: Mobile layout (below `lg`; desktop unchanged)
-- [ ] Party portraits as a horizontal row under the tabs (scrolls sideways for large parties), content full width
+- [x] Party portraits as a horizontal row under the tabs (scrolls sideways for large parties), content full width
 - [ ] Character cards stacked full width, with normal page scroll. Fix stat label spacing ("STRDEXCON…" currently runs together)
 - [ ] Add-member menu as a bottom sheet: grid of portrait buttons, tap outside to close
 - [ ] Class tab: d20, lock and reroll-menu tap targets at least 44px (currently 20px)
