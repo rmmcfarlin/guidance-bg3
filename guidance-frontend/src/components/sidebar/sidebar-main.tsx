@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react'
 import HamburgerIcon from "../../assets/ui-icons/hamburger-icon.svg?react"
 import { SidebarOptions } from './options-main.tsx'
-import { ProfileFooter } from './profile-footer.tsx'
 import { type ThemeContextValue } from "../../context-providers/theme-provider.tsx"
 import { type SettingsProps } from '../app-wrapper.tsx'
 
@@ -33,6 +32,11 @@ export const Sidebar = ({ settingsProps }: SidebarProps) => {
         hamburgerCollapsed: 'left-3',
     }
 
+    const handleOpenSettings = () => {
+        settingsProps.setSettingsTab("Settings")
+        settingsProps.setShowSettingsMenu(true)
+    }
+
     const handleSbExpand: () => void = () => {
         setSidebarExpanded(!sidebarExpanded)
     }
@@ -41,11 +45,7 @@ export const Sidebar = ({ settingsProps }: SidebarProps) => {
             <div ref={ref} id="sidebarMain" className={`${sidebarClasses.sbBase} ${sidebarExpanded ? sidebarClasses.sbExpanded : sidebarClasses.sbCollapsed}`}>
                 <HamburgerIcon className={`${sidebarClasses.hamburgerBase} 
                     ${sidebarExpanded ? sidebarClasses.hamburgerExpanded : sidebarClasses.hamburgerCollapsed}`} onClick={() => handleSbExpand()} />
-                <SidebarOptions sidebarExpanded={sidebarExpanded} />
-                <ProfileFooter 
-                    sidebarExpanded={sidebarExpanded}
-                    settingsProps={settingsProps} 
-                    />
+                <SidebarOptions sidebarExpanded={sidebarExpanded} onOpenSettings={handleOpenSettings} />
             </div>
     )
 }

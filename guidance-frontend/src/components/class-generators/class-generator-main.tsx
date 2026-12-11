@@ -12,8 +12,7 @@ export const ClassGeneratorMain = () => {
     const [selectedTab, setSelectedTab] = useState<GeneratorTabs>("Class")
     const generatorTabs: GeneratorTabs[] = [
         "Class",
-        "Character",
-        "Build"
+        "Character"
     ]
 
     

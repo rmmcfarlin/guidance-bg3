@@ -25,7 +25,7 @@ export const AppWrapper = () => {
     
     const [settingsMenuOption, setSettingsMenuOption] = useState<string>('')
     const [showSettingsMenu, setShowSettingsMenu] = useState<boolean>(false)
-    const [settingsTab, setSettingsTab] = useState<SettingsTabOption>('Profile')
+    const [settingsTab, setSettingsTab] = useState<SettingsTabOption>('Settings')
     const settingsProps = {
         settingsMenuOption,
         setSettingsMenuOption,
